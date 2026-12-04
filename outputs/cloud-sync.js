@@ -14,9 +14,8 @@
   const IMPORT_BACKUP_KEY = 'demon_snike_pre_cloud_import_backup_v1';
   const $ = id => document.getElementById(id);
   const panel = $('cloudSyncPanel');
-  if (!panel || !window.supabase || !window.supabase.createClient) return;
-
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const client = window.DemonSnikeSupabase;
+  if (!panel || !client) return;
   const status = $('cloudSyncStatus');
   const detail = $('cloudSyncDetail');
   const inspectButton = $('cloudSyncInspect');
@@ -27,6 +26,7 @@
   let lastRemoteRevision = null;
   let lastRemotePayload = null;
   let busy = false;
+  let hasRemote = false;
 
   function say(message, isError) {
     if (status) {
@@ -41,9 +41,9 @@
 
   function setBusy(value) {
     busy = value;
-    [inspectButton, uploadButton, restoreButton].forEach(button => {
-      if (button) button.disabled = value || !currentUserId;
-    });
+    if (inspectButton) inspectButton.disabled = value || !currentUserId;
+    if (uploadButton) uploadButton.disabled = value || !currentUserId;
+    if (restoreButton) restoreButton.disabled = value || !currentUserId || !hasRemote;
   }
 
   function isRecord(value) {
@@ -96,10 +96,16 @@
   function makePayload() {
     const storage = readLocalStorage();
     validateStorage(storage);
+    let localSavedAt = 0;
+    try { localSavedAt = Number(JSON.parse(storage['arena_serpientes_save_v2']).savedAt) || 0; } catch (_) {}
+    try {
+      const survival = JSON.parse(storage['arena_serpientes_survival_backup_v1'] || 'null');
+      if (survival) localSavedAt = Math.max(localSavedAt, Number(survival.savedAt) || 0);
+    } catch (_) {}
     const payload = {
       schema: 1,
       game: 'demon-snike',
-      saved_at: new Date().toISOString(),
+      saved_at: localSavedAt > 0 ? new Date(localSavedAt).toISOString() : new Date().toISOString(),
       storage
     };
     const serialized = JSON.stringify(payload);
@@ -135,6 +141,7 @@
     const local = makePayload();
     lastRemoteRevision = remote ? Number(remote.revision) : 0;
     lastRemotePayload = remote ? remote.payload : null;
+    hasRemote = !!remote;
 
     if (!remote) {
       say('No existe una copia en la nube para esta cuenta.', false);
@@ -180,6 +187,8 @@
     const result = Array.isArray(data) ? data[0] : data;
     lastRemoteRevision = result && Number(result.revision);
     lastRemotePayload = payload;
+    hasRemote = true;
+    if (restoreButton) restoreButton.disabled = false;
     say('Progreso local subido correctamente.', false);
     setDetail('Nueva revisión de nube: ' + (lastRemoteRevision || 'confirmada') +
       '. Los datos locales no se modificaron.');
@@ -203,8 +212,15 @@
     return before;
   }
 
-  function restore() {
-    if (!currentUserId || !lastRemotePayload) throw new Error('Primero consulta y confirma que existe una copia de nube.');
+  async function restore() {
+    if (!currentUserId || !lastRemotePayload || lastRemoteRevision === null) throw new Error('Primero consulta y confirma que existe una copia de nube.');
+    const latest = await readRemote();
+    if (!latest || Number(latest.revision) !== lastRemoteRevision) {
+      lastRemoteRevision = null;
+      lastRemotePayload = null;
+      hasRemote = false;
+      throw new Error('La copia de nube cambió desde la última consulta. Vuelve a consultar antes de restaurar.');
+    }
     const storage = lastRemotePayload.storage;
     validateStorage(storage);
     const before = createAndVerifyLocalBackup();
@@ -258,6 +274,7 @@
     });
     lastRemoteRevision = null;
     lastRemotePayload = null;
+    hasRemote = false;
     if (currentUserId) {
       say('Cuenta conectada · consulta la nube para comparar las copias.', false);
       setDetail('No se sube ni se descarga nada automáticamente.');
