@@ -1,7 +1,7 @@
 -- DEMON-SNIKE · FASE 4.1
--- Borrador de migración. NO ejecutar hasta revisar y aprobar el diseño.
--- Esta migración solo define almacenamiento y controles de acceso.
--- No activa sincronización desde el juego ni modifica localStorage.
+-- Migración aplicada: almacenamiento de progreso por cuenta y controles de acceso.
+-- Define la tabla, RLS y RPC con control optimista de revisión.
+-- No activa sincronización automática ni modifica localStorage.
 
 begin;
 
