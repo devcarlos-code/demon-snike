@@ -151,6 +151,12 @@
 
   async function inspect() {
     if (!currentUserId) throw new Error('Inicia sesión para consultar tu copia de nube.');
+    hasInspection = false;
+    lastRemoteRevision = null;
+    lastRemotePayload = null;
+    lastLocalFingerprint = null;
+    lastLocalPayloadFingerprint = null;
+    hasRemote = false;
     const remote = await readRemote();
     const localTime = localSummaryTime();
     let localPayloadFingerprint = null;
@@ -214,6 +220,9 @@
         lastRemoteRevision = null;
         lastRemotePayload = null;
         hasRemote = false;
+        hasInspection = false;
+        lastLocalFingerprint = null;
+        lastLocalPayloadFingerprint = null;
         if (restoreButton) restoreButton.disabled = true;
         throw new Error('Conflicto de revisión: otro dispositivo guardó cambios. Consulta de nuevo y elige cómo resolverlo.');
       }
@@ -321,8 +330,8 @@
     currentUserId = session && session.user ? session.user.id : null;
     if (panel) panel.hidden = !currentUserId;
     if (inspectButton) inspectButton.disabled = !currentUserId;
-    if (uploadButton) uploadButton.disabled = !currentUserId;
-    if (restoreButton) restoreButton.disabled = !currentUserId || !hasRemote;
+    if (uploadButton) uploadButton.disabled = !currentUserId || !hasInspection || !lastLocalPayloadFingerprint;
+    if (restoreButton) restoreButton.disabled = !currentUserId || !hasInspection || !hasRemote;
     lastRemoteRevision = null;
     lastRemotePayload = null;
     hasRemote = false;
