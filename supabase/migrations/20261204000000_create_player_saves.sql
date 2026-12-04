@@ -68,12 +68,6 @@ to authenticated
 using (user_id = (select auth.uid()))
 with check (user_id = (select auth.uid()));
 
-drop policy if exists "player_saves_delete_own" on public.player_saves;
-create policy "player_saves_delete_own"
-on public.player_saves for delete
-to authenticated
-using (user_id = (select auth.uid()));
-
 -- Los clientes autenticados pueden leer su fila y solicitar cambios limitados.
 -- No pueden escribir user_id ajenos ni alterar revision/created_at/updated_at.
 revoke all on table public.player_saves from anon, authenticated;
@@ -82,7 +76,6 @@ grant insert (user_id, payload, payload_version, client_updated_at)
   on public.player_saves to authenticated;
 grant update (payload, payload_version, client_updated_at)
   on public.player_saves to authenticated;
-grant delete on table public.player_saves to authenticated;
 
 -- Escritura con control de concurrencia:
 -- expected_revision = 0 solo permite crear si aún no existe una fila.
