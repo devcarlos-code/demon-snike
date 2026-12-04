@@ -2231,3 +2231,18 @@ body.reduce-motion #title.home-page::after,body.reduce-motion .home-mark::after,
 @media(pointer:coarse){#titanBtn{position:fixed;z-index:8;left:max(14px,env(safe-area-inset-left) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 164px);width:58px;height:58px;border-radius:50%;padding:4px;gap:1px}#titanBtn b{font-size:20px}#titanBtn span{font-size:7px}#titanBtn small{font-size:8px}}
 @media(pointer:coarse) and (orientation:landscape){#titanBtn{left:max(12px,env(safe-area-inset-left) + 8px);bottom:calc(env(safe-area-inset-bottom,0px) + 116px);width:52px;height:52px}}
 @media(prefers-reduced-motion:reduce){#titanBtn.rdy{animation:none!important}}body.reduce-motion #titanBtn.rdy{animation:none!important}
+
+
+/* Sincronización manual de progreso en la nube */
+.cloud-sync-panel{margin:16px 0 8px;padding:16px;border:1px solid rgba(95,228,255,.24);border-radius:12px;background:rgba(4,12,24,.72)}
+.cloud-sync-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cloud-sync-heading b{color:#eaf6ff;font:700 12px var(--sys-mono);letter-spacing:.1em}
+.cloud-sync-heading small,.cloud-sync-detail{color:#8faac4;font:10px var(--sys-mono)}
+.cloud-sync-warning{margin:10px 0;color:#b9c8d8;font:12px/1.55 Arial,sans-serif}
+.cloud-sync-actions{display:flex;flex-wrap:wrap;gap:8px}
+.cloud-sync-actions button{min-height:40px;padding:9px 12px;font:700 10px var(--sys-mono);letter-spacing:.04em}
+.cloud-sync-actions button:disabled{opacity:.4;cursor:not-allowed}
+.cloud-sync-status{margin:12px 0 4px;color:#9ee8c1;font:700 11px/1.5 var(--sys-mono)}
+.cloud-sync-status[data-error=true]{color:#ff9b9b}
+.cloud-sync-detail{display:block;line-height:1.6}
+@media(max-width:600px){.cloud-sync-panel{padding:13px}.cloud-sync-actions{display:grid;grid-template-columns:1fr}.cloud-sync-actions button{width:100%}}
