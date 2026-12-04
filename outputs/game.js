@@ -1362,7 +1362,7 @@ function renderCampaign(){
       g.save();g.shadowColor='#35f4ff';g.shadowBlur=12;g.fillStyle='rgba(0,12,18,.96)';g.beginPath();g.arc(px,py,8,0,TAU);g.fill();g.strokeStyle='#35f4ff';g.lineWidth=2.5;g.beginPath();g.arc(px,py,7,0,TAU);g.stroke();g.fillStyle='#eaffff';g.beginPath();g.moveTo(px,py-5);g.lineTo(px+4,py);g.lineTo(px,py+5);g.lineTo(px-4,py);g.closePath();g.fill();g.restore();g.restore();
       g.strokeStyle='rgba(241,194,118,.9)';g.lineWidth=2;g.beginPath();g.arc(w/2,h/2,(Math.min(iw,ih)/2)+1,0,TAU);g.stroke()
     }
-    function snakeInView(e,left,top,right,bottom){const margin=58*(e.sc||sc)+8,P=e.P||[];for(let i=0;i<P.length;i++){const p=P[i];if(p.x>=left-margin&&p.x<=right+margin&&p.y>=top-margin&&p.y<=bottom+margin)return true}return false}
+    function snakeInView(e,left,top,right,bottom){const scale=Number.isFinite(e.sc)&&e.sc>0?e.sc:sc,margin=58*scale+8,P=Array.isArray(e.P)?e.P:[];for(let i=0;i<P.length;i++){const p=P[i];if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;if(p.x>=left-margin&&p.x<=right+margin&&p.y>=top-margin&&p.y<=bottom+margin)return true}return false}
     function draw(t) {
       if (state !== _ps) { _ps = state; document.body.dataset.s = state }
       const sk = settings.shake ? (RM ? shake * .25 : shake) : 0; ctx.setTransform(dpr, 0, 0, dpr, (Math.random() - .5) * sk * dpr, (Math.random() - .5) * sk * dpr); ctx.fillStyle = '#07050a'; ctx.fillRect(-30, -30, W + 60, H + 60);
