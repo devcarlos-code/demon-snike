@@ -113,18 +113,24 @@ begin
       using errcode = '22023';
   end if;
 
-  insert into public.player_saves as current_save
-    (user_id, payload, payload_version, client_updated_at)
-  select
-    auth.uid(), p_payload, p_payload_version, p_client_updated_at
-  where p_expected_revision = 0
-  on conflict (user_id) do update
-    set payload = excluded.payload,
-        payload_version = excluded.payload_version,
-        client_updated_at = excluded.client_updated_at
-    where current_save.revision = p_expected_revision
-  returning current_save.revision, current_save.updated_at
-    into revision, updated_at;
+  if p_expected_revision = 0 then
+    insert into public.player_saves
+      (user_id, payload, payload_version, client_updated_at)
+    values
+      (auth.uid(), p_payload, p_payload_version, p_client_updated_at)
+    on conflict (user_id) do nothing
+    returning player_saves.revision, player_saves.updated_at
+      into revision, updated_at;
+  else
+    update public.player_saves
+       set payload = p_payload,
+           payload_version = p_payload_version,
+           client_updated_at = p_client_updated_at
+     where user_id = auth.uid()
+       and player_saves.revision = p_expected_revision
+    returning player_saves.revision, player_saves.updated_at
+      into revision, updated_at;
+  end if;
 
   if not found then
     raise exception 'El progreso cambió en otro dispositivo; hay que resolver el conflicto'
