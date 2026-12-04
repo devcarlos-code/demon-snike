@@ -135,11 +135,11 @@
     const cd = { a: 0, s: 0, d: 0, f: 0 }, MAXCD = { a: .7, s: 2.8, d: 3.8, f: 0 };
     const U0={dA:1,dS:1,dD:1,cd:1,spd:1,def:1,fury:1,life:0,combo:1,tn:4};
     const SAVE_KEY='arena_serpientes_save_v2', SURVIVAL_BACKUP_KEY='arena_serpientes_survival_backup_v1', PROFILE_BACKUP_KEY='arena_serpientes_profile_backup_v1';
-    function validProfileSave(value){return isPlainRecord(value)&&value.version===2&&Number.isFinite(Number(value.savedAt))&&Number(value.savedAt)>0}
+    function validProfileSave(value){return isPlainRecord(value)&&value.version===2}
     function loadSave(){
       let data={},primary=null,profileBackup=null;
       try{const raw=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(validProfileSave(raw))primary=raw}catch(error){console.warn('El guardado principal no se pudo leer; se comprobará el respaldo de perfil',error)}
-      try{const raw=JSON.parse(localStorage.getItem(PROFILE_BACKUP_KEY)||'null');if(isPlainRecord(raw)&&raw.version===1&&raw.kind==='profile'&&validProfileSave(raw.profile)&&Number(raw.savedAt)===Number(raw.profile.savedAt))profileBackup=raw.profile}catch(error){console.warn('El respaldo del perfil no se pudo leer',error)}
+      try{const raw=JSON.parse(localStorage.getItem(PROFILE_BACKUP_KEY)||'null');if(isPlainRecord(raw)&&raw.version===1&&raw.kind==='profile'&&Number.isFinite(Number(raw.savedAt))&&Number(raw.savedAt)>0&&validProfileSave(raw.profile)&&Number(raw.savedAt)===Number(raw.profile.savedAt))profileBackup=raw.profile}catch(error){console.warn('El respaldo del perfil no se pudo leer',error)}
       if(primary&&profileBackup)data=Number(profileBackup.savedAt)>Number(primary.savedAt)?profileBackup:primary;
       else data=primary||profileBackup||{};
       try{
