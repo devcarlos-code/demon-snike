@@ -249,10 +249,12 @@
       if (JSON.stringify(after) !== JSON.stringify(storage)) throw new Error('La verificación de la importación no coincidió.');
     } catch (error) {
       LOCAL_KEYS.forEach(key => {
+        try { localStorage.removeItem(key); } catch (_) {}
+      });
+      LOCAL_KEYS.forEach(key => {
         try {
           const value = before[key];
-          if (value === null || value === undefined) localStorage.removeItem(key);
-          else localStorage.setItem(key, value);
+          if (value !== null && value !== undefined) localStorage.setItem(key, value);
         } catch (_) {}
       });
       throw new Error('La restauración falló y se recuperaron los datos anteriores del dispositivo. ' + (error.message || ''));
