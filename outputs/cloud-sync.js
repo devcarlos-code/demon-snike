@@ -25,6 +25,9 @@
   let lastRemotePayload = null;
   let busy = false;
   let hasRemote = false;
+  let hasInspection = false;
+  let lastLocalFingerprint = null;
+  let lastLocalPayloadFingerprint = null;
 
   function say(message, isError) {
     if (status) {
@@ -40,8 +43,8 @@
   function setBusy(value) {
     busy = value;
     if (inspectButton) inspectButton.disabled = value || !currentUserId;
-    if (uploadButton) uploadButton.disabled = value || !currentUserId;
-    if (restoreButton) restoreButton.disabled = value || !currentUserId || !hasRemote;
+    if (uploadButton) uploadButton.disabled = value || !currentUserId || !hasInspection || !lastLocalPayloadFingerprint;
+    if (restoreButton) restoreButton.disabled = value || !currentUserId || !hasInspection || !hasRemote;
   }
 
   function isRecord(value) {
@@ -150,13 +153,19 @@
     if (!currentUserId) throw new Error('Inicia sesión para consultar tu copia de nube.');
     const remote = await readRemote();
     const localTime = localSummaryTime();
+    let localPayloadFingerprint = null;
+    try { localPayloadFingerprint = JSON.stringify(makePayload()); } catch (_) {}
+    lastLocalFingerprint = JSON.stringify(readLocalStorage());
+    lastLocalPayloadFingerprint = localPayloadFingerprint;
+    hasInspection = true;
     lastRemoteRevision = remote ? Number(remote.revision) : 0;
     lastRemotePayload = remote ? remote.payload : null;
     hasRemote = !!remote;
 
     if (!remote) {
       say('No existe una copia en la nube para esta cuenta.', false);
-      setDetail('Estado local: ' + localTime + '. Si hay un perfil válido, puedes subirlo cuando decidas.');
+      setDetail('Estado local: ' + localTime + (localPayloadFingerprint ? '. Perfil válido: puedes subirlo cuando decidas.' : '. No hay un perfil local válido para subir.'));
+      if (uploadButton) uploadButton.disabled = !localPayloadFingerprint;
       if (restoreButton) restoreButton.disabled = true;
       return;
     }
@@ -164,20 +173,32 @@
     const remoteTime = remote.client_updated_at || remote.updated_at;
     say('Copia encontrada · revisión ' + remote.revision, false);
     setDetail('Nube: ' + formatDate(remoteTime) + ' · Este dispositivo: ' + localTime +
-      '. Elige manualmente si deseas subir el progreso local o restaurar la copia de nube.');
+      (localPayloadFingerprint ? '. Elige si subes el progreso local o restauras la copia de nube.' : '. El guardado local no es válido para subir; puedes restaurar la copia de nube.'));
+    if (uploadButton) uploadButton.disabled = !localPayloadFingerprint;
     if (restoreButton) restoreButton.disabled = false;
   }
 
   async function upload() {
     if (!currentUserId) throw new Error('Inicia sesión para sincronizar.');
-    if (lastRemoteRevision === null) throw new Error('Primero consulta el estado de la nube.');
+    if (!hasInspection || lastRemoteRevision === null || !lastLocalPayloadFingerprint) throw new Error('Primero consulta la nube y comprueba que el guardado local sea válido.');
     const payload = makePayload();
+    if (JSON.stringify(payload) !== lastLocalPayloadFingerprint || JSON.stringify(readLocalStorage()) !== lastLocalFingerprint) {
+      hasInspection = false;
+      lastRemoteRevision = null;
+      lastRemotePayload = null;
+      lastLocalFingerprint = null;
+      lastLocalPayloadFingerprint = null;
+      throw new Error('El progreso local cambió desde la comparación. Consulta de nuevo antes de elegir.');
+    }
     const latest = await readRemote();
     const actualRevision = latest ? Number(latest.revision) : 0;
     if (actualRevision !== lastRemoteRevision) {
       lastRemoteRevision = null;
       lastRemotePayload = null;
       hasRemote = false;
+      hasInspection = false;
+      lastLocalFingerprint = null;
+      lastLocalPayloadFingerprint = null;
       if (restoreButton) restoreButton.disabled = true;
       throw new Error('La copia de nube cambió desde la última consulta. Vuelve a consultar antes de elegir.');
     }
@@ -202,6 +223,9 @@
     lastRemoteRevision = result && Number(result.revision);
     lastRemotePayload = payload;
     hasRemote = true;
+    hasInspection = true;
+    lastLocalFingerprint = JSON.stringify(readLocalStorage());
+    lastLocalPayloadFingerprint = JSON.stringify(makePayload());
     if (restoreButton) restoreButton.disabled = false;
     say('Progreso local subido correctamente.', false);
     setDetail('Nueva revisión de nube: ' + (lastRemoteRevision || 'confirmada') +
@@ -227,12 +251,23 @@
   }
 
   async function restore() {
-    if (!currentUserId || !lastRemotePayload || lastRemoteRevision === null) throw new Error('Primero consulta y confirma que existe una copia de nube.');
+    if (!currentUserId || !hasInspection || !lastRemotePayload || lastRemoteRevision === null) throw new Error('Primero consulta y confirma que existe una copia de nube.');
+    if (JSON.stringify(readLocalStorage()) !== lastLocalFingerprint) {
+      hasInspection = false;
+      lastRemoteRevision = null;
+      lastRemotePayload = null;
+      lastLocalFingerprint = null;
+      lastLocalPayloadFingerprint = null;
+      throw new Error('El progreso local cambió desde la comparación. Consulta de nuevo antes de restaurar.');
+    }
     const latest = await readRemote();
     if (!latest || Number(latest.revision) !== lastRemoteRevision) {
       lastRemoteRevision = null;
       lastRemotePayload = null;
       hasRemote = false;
+      hasInspection = false;
+      lastLocalFingerprint = null;
+      lastLocalPayloadFingerprint = null;
       throw new Error('La copia de nube cambió desde la última consulta. Vuelve a consultar antes de restaurar.');
     }
     const storage = lastRemotePayload.storage;
@@ -291,6 +326,9 @@
     lastRemoteRevision = null;
     lastRemotePayload = null;
     hasRemote = false;
+    hasInspection = false;
+    lastLocalFingerprint = null;
+    lastLocalPayloadFingerprint = null;
     if (currentUserId) {
       say('Cuenta conectada · consulta la nube para comparar las copias.', false);
       setDetail('No se sube ni se descarga nada automáticamente.');
