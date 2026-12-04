@@ -134,10 +134,14 @@
     const skillById=id=>SKILL_CATALOG.find(x=>x.id===id)||null;
     const cd = { a: 0, s: 0, d: 0, f: 0 }, MAXCD = { a: .7, s: 2.8, d: 3.8, f: 0 };
     const U0={dA:1,dS:1,dD:1,cd:1,spd:1,def:1,fury:1,life:0,combo:1,tn:4};
-    const SAVE_KEY='arena_serpientes_save_v2', SURVIVAL_BACKUP_KEY='arena_serpientes_survival_backup_v1';
+    const SAVE_KEY='arena_serpientes_save_v2', SURVIVAL_BACKUP_KEY='arena_serpientes_survival_backup_v1', PROFILE_BACKUP_KEY='arena_serpientes_profile_backup_v1';
+    function validProfileSave(value){return isPlainRecord(value)&&value.version===2&&Number.isFinite(Number(value.savedAt))&&Number(value.savedAt)>0}
     function loadSave(){
-      let data={};
-      try{const raw=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');if(isPlainRecord(raw)&&raw.version===2)data=raw}catch(error){console.warn('El guardado principal no se pudo leer; se comprobará el respaldo',error)}
+      let data={},primary=null,profileBackup=null;
+      try{const raw=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(validProfileSave(raw))primary=raw}catch(error){console.warn('El guardado principal no se pudo leer; se comprobará el respaldo de perfil',error)}
+      try{const raw=JSON.parse(localStorage.getItem(PROFILE_BACKUP_KEY)||'null');if(isPlainRecord(raw)&&raw.version===1&&raw.kind==='profile'&&validProfileSave(raw.profile)&&Number(raw.savedAt)===Number(raw.profile.savedAt))profileBackup=raw.profile}catch(error){console.warn('El respaldo del perfil no se pudo leer',error)}
+      if(primary&&profileBackup)data=Number(profileBackup.savedAt)>Number(primary.savedAt)?profileBackup:primary;
+      else data=primary||profileBackup||{};
       try{
         const backup=JSON.parse(localStorage.getItem(SURVIVAL_BACKUP_KEY)||'null');
         if(isPlainRecord(backup)&&backup.version===1&&backup.mode==='survival'&&isPlainRecord(backup.checkpoint)&&backup.checkpoint.mode==='survival'){
@@ -230,6 +234,16 @@
         return !!(verified&&verified.version===1&&verified.mode==='survival'&&verified.sessionId===activeSessionId&&verified.checkpoint&&verified.checkpoint.mode==='survival'&&verified.savedAt===payload.savedAt);
       }catch(error){console.warn('No se pudo verificar el respaldo de Supervivencia',error);return false}
     }
+    function writeProfileBackup(snapshot){
+      if(!validProfileSave(snapshot))return false;
+      try{
+        const profile={...snapshot,checkpoint:null,sessions:Array.isArray(snapshot.sessions)?snapshot.sessions.filter(isPlainRecord).map(session=>({...session,checkpoint:null})):[]};
+        const payload={version:1,kind:'profile',savedAt:Number(profile.savedAt),profile};
+        localStorage.setItem(PROFILE_BACKUP_KEY,JSON.stringify(payload));
+        const verified=JSON.parse(localStorage.getItem(PROFILE_BACKUP_KEY)||'null');
+        return !!(verified&&verified.version===1&&verified.kind==='profile'&&verified.savedAt===payload.savedAt&&validProfileSave(verified.profile)&&verified.profile.savedAt===profile.savedAt&&verified.profile.coins===profile.coins&&verified.profile.best===profile.best&&verified.profile.campaignUnlocked===profile.campaignUnlocked&&Array.isArray(verified.profile.ownedSkills)&&Array.isArray(verified.profile.skillLoadout)&&Array.isArray(verified.profile.sessions));
+      }catch(error){console.warn('No se pudo verificar el respaldo independiente del perfil',error);return false}
+    }
     function runSnapshot(){return {U:{...U},growthStacks, maxHp,mode:gameMode,level:Math.max(1,lvl),score,hp,fury,guard,loadout:[...skillLoadout],enemies:en.map(e=>({...e,P:e.P.map(q=>({...q})),A:[...e.A],R:[...e.R],SP:[...e.SP],legs:e.legs.map(l=>({...l,f:l.f&&{...l.f},a:l.a&&{...l.a},b:l.b&&{...l.b}}))})),spawnQ:spawnQ.map(q=>({...q,pos:q.pos&&{...q.pos}})),player:pl&&({...pl,P:pl.P.map(q=>({...q})),A:[...pl.A],R:[...pl.R],SP:[...pl.SP],legs:pl.legs.map(l=>({...l,f:l.f&&{...l.f},a:l.a&&{...l.a},b:l.b&&{...l.b}}))}),cooldowns:{...cd},titan:{...titan}}}
     function persist(checkpoint=true){
        try{
@@ -264,7 +278,12 @@
              toast('PARTIDA GUARDADA · DATOS OPTIMIZADOS');
            }else toast('GUARDADO OPTIMIZADO · SE LIBERÓ ESPACIO');
          }
-         if(gameMode==='survival'&&cp&&!writeSurvivalBackup(cp)){toast('GUARDADO PRINCIPAL OK · RESPALDO NO VERIFICADO');return false}
+         let mainVerified=false;
+         try{const verified=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');mainVerified=validProfileSave(verified)&&verified.savedAt===saveData.savedAt&&verified.coins===saveData.coins&&verified.best===saveData.best&&Array.isArray(verified.sessions)}catch(verifyError){mainVerified=false}
+         if(!mainVerified){toast('NO SE PUDO VERIFICAR EL GUARDADO PRINCIPAL');return false}
+         const profileBackupVerified=writeProfileBackup(saveData);
+         if(gameMode==='survival'&&cp&&!writeSurvivalBackup(cp)){toast('PERFIL GUARDADO · RESPALDO DE PARTIDA NO VERIFICADO');return false}
+         if(!profileBackupVerified)toast('PERFIL GUARDADO · RESPALDO INDEPENDIENTE NO ACTUALIZADO');
          try{localStorage.setItem('arena_serpientes_best',String(best))}catch(secondarySaveError){}
          try{refreshHome()}catch(homeRefreshError){}
          return true
