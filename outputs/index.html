@@ -144,6 +144,17 @@
             <p id="accountUser" class="account-user"></p>
             <button type="button" id="accountSignOut" class="secondary">CERRAR SESIÓN</button>
           </div>
+          <section id="cloudSyncPanel" class="cloud-sync-panel" aria-labelledby="cloudSyncTitle" hidden>
+            <div class="cloud-sync-heading"><b id="cloudSyncTitle">SINCRONIZACIÓN MANUAL</b><small>COMPARA TUS COPIAS ANTES DE ELEGIR</small></div>
+            <p class="cloud-sync-warning">No se sincroniza automáticamente. Restaurar primero crea y verifica un respaldo de este dispositivo.</p>
+            <div class="cloud-sync-actions">
+              <button type="button" id="cloudSyncInspect">CONSULTAR NUBE</button>
+              <button type="button" id="cloudSyncUpload" class="secondary">SUBIR ESTE DISPOSITIVO</button>
+              <button type="button" id="cloudSyncRestore" class="secondary" disabled>RESTAURAR DESDE NUBE</button>
+            </div>
+            <p id="cloudSyncStatus" class="cloud-sync-status" role="status" aria-live="polite">Comprueba el estado de tu cuenta.</p>
+            <small id="cloudSyncDetail" class="cloud-sync-detail"></small>
+          </section>
           <p id="accountMessage" class="account-message" role="status" aria-live="polite"></p>
         </section>
         <div class="profile-grid">
@@ -276,6 +287,7 @@
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./auth.js"></script>
+  <script src="./cloud-sync.js"></script>
   <script src="./game.js"></script>
 
 </body>
