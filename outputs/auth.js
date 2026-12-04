@@ -7,6 +7,7 @@
   const client = window.supabase && window.supabase.createClient
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
     : null;
+  if (client) window.DemonSnikeSupabase = client;
 
   const $ = id => document.getElementById(id);
   const signedOut = $('accountSignedOut');
