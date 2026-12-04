@@ -133,25 +133,37 @@
     return Number.isNaN(date.getTime()) ? 'fecha no disponible' : date.toLocaleString('es');
   }
 
+  function localSummaryTime() {
+    let savedAt = 0;
+    try {
+      const profile = JSON.parse(localStorage.getItem('arena_serpientes_save_v2') || 'null');
+      if (isRecord(profile) && profile.version === 2) savedAt = Number(profile.savedAt) || 0;
+    } catch (_) {}
+    try {
+      const survival = JSON.parse(localStorage.getItem('arena_serpientes_survival_backup_v1') || 'null');
+      if (isRecord(survival)) savedAt = Math.max(savedAt, Number(survival.savedAt) || 0);
+    } catch (_) {}
+    return savedAt > 0 ? formatDate(savedAt) : 'sin perfil local válido';
+  }
+
   async function inspect() {
     if (!currentUserId) throw new Error('Inicia sesión para consultar tu copia de nube.');
     const remote = await readRemote();
-    const local = makePayload();
+    const localTime = localSummaryTime();
     lastRemoteRevision = remote ? Number(remote.revision) : 0;
     lastRemotePayload = remote ? remote.payload : null;
     hasRemote = !!remote;
 
     if (!remote) {
       say('No existe una copia en la nube para esta cuenta.', false);
-      setDetail('Este dispositivo tiene un perfil local válido. Puedes subirlo cuando decidas.');
+      setDetail('Estado local: ' + localTime + '. Si hay un perfil válido, puedes subirlo cuando decidas.');
       if (restoreButton) restoreButton.disabled = true;
       return;
     }
 
     const remoteTime = remote.client_updated_at || remote.updated_at;
-    const localTime = local.saved_at;
     say('Copia encontrada · revisión ' + remote.revision, false);
-    setDetail('Nube: ' + formatDate(remoteTime) + ' · Este dispositivo: ' + formatDate(localTime) +
+    setDetail('Nube: ' + formatDate(remoteTime) + ' · Este dispositivo: ' + localTime +
       '. Elige manualmente si deseas subir el progreso local o restaurar la copia de nube.');
     if (restoreButton) restoreButton.disabled = false;
   }
@@ -165,6 +177,8 @@
     if (actualRevision !== lastRemoteRevision) {
       lastRemoteRevision = null;
       lastRemotePayload = null;
+      hasRemote = false;
+      if (restoreButton) restoreButton.disabled = true;
       throw new Error('La copia de nube cambió desde la última consulta. Vuelve a consultar antes de elegir.');
     }
 
@@ -178,6 +192,8 @@
       if (error.code === '40001') {
         lastRemoteRevision = null;
         lastRemotePayload = null;
+        hasRemote = false;
+        if (restoreButton) restoreButton.disabled = true;
         throw new Error('Conflicto de revisión: otro dispositivo guardó cambios. Consulta de nuevo y elige cómo resolverlo.');
       }
       throw error;
