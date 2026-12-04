@@ -241,6 +241,15 @@
       '. Los datos locales no se modificaron.');
   }
 
+  function storageMatches(expected, actual) {
+    if (!isRecord(expected) || !isRecord(actual)) return false;
+    return LOCAL_KEYS.every(key => {
+      const expectedValue = expected[key] === undefined ? null : expected[key];
+      const actualValue = actual[key] === undefined ? null : actual[key];
+      return expectedValue === actualValue;
+    });
+  }
+
   function createAndVerifyLocalBackup() {
     const before = readLocalStorage();
     const backup = {
@@ -290,7 +299,7 @@
         else localStorage.setItem(key, value);
       });
       const after = readLocalStorage();
-      if (JSON.stringify(after) !== JSON.stringify(storage)) throw new Error('La verificación de la importación no coincidió.');
+      if (!storageMatches(storage, after)) throw new Error('La verificación de la importación no coincidió.');
     } catch (error) {
       LOCAL_KEYS.forEach(key => {
         try { localStorage.removeItem(key); } catch (_) {}
