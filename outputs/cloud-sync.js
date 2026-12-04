@@ -1,8 +1,6 @@
 (function () {
   'use strict';
 
-  const SUPABASE_URL = 'https://qyadfoimsalesldohngq.supabase.co';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ZN3kmoS6Y2VzsP2rGy1rWA_7pHqDHRQ';
   const PAYLOAD_VERSION = 1;
   const LOCAL_KEYS = [
     'arena_serpientes_save_v2',
@@ -269,9 +267,9 @@
   function setSession(session) {
     currentUserId = session && session.user ? session.user.id : null;
     if (panel) panel.hidden = !currentUserId;
-    [inspectButton, uploadButton, restoreButton].forEach(button => {
-      if (button) button.disabled = !currentUserId;
-    });
+    if (inspectButton) inspectButton.disabled = !currentUserId;
+    if (uploadButton) uploadButton.disabled = !currentUserId;
+    if (restoreButton) restoreButton.disabled = !currentUserId || !hasRemote;
     lastRemoteRevision = null;
     lastRemotePayload = null;
     hasRemote = false;
