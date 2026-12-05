@@ -370,6 +370,26 @@
     return Number.isFinite(value) ? value : 0;
   }
 
+  function isPristineLocalPayload(payload) {
+    try {
+      const raw = payload && payload.storage && payload.storage['arena_serpientes_save_v2'];
+      if (typeof raw !== 'string') return false;
+      const profile = JSON.parse(raw);
+      if (!isRecord(profile)) return false;
+      const stats = isRecord(profile.stats) ? profile.stats : {};
+      return Number(profile.coins || 0) === 0 &&
+        Number(profile.best || 0) === 0 &&
+        Number(profile.skillFragments || 0) === 0 &&
+        Number(stats.runs || 0) === 0 &&
+        Number(stats.kills || 0) === 0 &&
+        (!Array.isArray(profile.sessions) || profile.sessions.length === 0) &&
+        (!Array.isArray(profile.achievements) || profile.achievements.length === 0) &&
+        (!Array.isArray(profile.campaignResults) || profile.campaignResults.length === 0);
+    } catch (_) {
+      return false;
+    }
+  }
+
   function clearAutoSyncTimer() {
     if (autoSyncTimer !== null) window.clearTimeout(autoSyncTimer);
     autoSyncTimer = null;
@@ -405,7 +425,7 @@
       return;
     }
 
-    if (!localPayload) {
+    if (!localPayload || (!owner && isPristineLocalPayload(localPayload))) {
       await restore(true);
       return;
     }
@@ -418,20 +438,25 @@
       return;
     }
 
-    if (owner !== currentUserId) {
-      say('Hay progreso local y en la nube que no coincide.', true);
-      setDetail('Para proteger datos de otra cuenta, elige manualmente si subes este dispositivo o restauras la nube.');
+    if (owner && owner !== currentUserId) {
+      say('Hay datos locales vinculados a otra cuenta.', true);
+      setDetail('No se modificó ninguna copia. Consulta las copias y elige manualmente para evitar mezclar cuentas.');
       return;
     }
 
     const localTime = payloadTime(localPayload);
     const remoteTime = payloadTime(lastRemotePayload);
-    if (localTime > remoteTime) {
-      await upload(true);
-      return;
-    }
     if (remoteTime > localTime) {
       await restore(true);
+      return;
+    }
+    if (localTime > remoteTime) {
+      if (owner === currentUserId) {
+        await upload(true);
+      } else {
+        say('El progreso local parece más reciente que la nube.', true);
+        setDetail('No se subió automáticamente porque este dispositivo aún no está vinculado a esta cuenta. Compara las copias manualmente.');
+      }
       return;
     }
 
