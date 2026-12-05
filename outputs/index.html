@@ -132,12 +132,12 @@
             </details>
       </section>
     </div>
-    <section class="section-page campaign-page" id="campaignPage" aria-labelledby="campaignPageTitle">
+    <section class="section-page campaign-page" id="campaignPage" aria-labelledby="campaignPageTitle" hidden>
 <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>☠</span><div><small>DEMON-SNIKE / CAMPAÑA</small><b>CAMINO DE CONQUISTA</b></div></div><div class="section-wallet">PROGRESO <b id="campaignProgress">00/100</b></div></header>
 <div class="section-content"><div class="section-intro"><div class="home-kicker"><i></i> UNA CONQUISTA, UN NIVEL A LA VEZ</div><h2 id="campaignPageTitle">CAMPAÑA</h2><p>Completa cada nivel para desbloquear el siguiente. Cada cinco niveles te espera un guardián. Tu avance queda guardado.</p></div>
 <div class="campaign-overview"><div><small>NIVEL DISPONIBLE</small><b id="campaignNextLevel">01</b></div><div><small>NIVELES CONQUISTADOS</small><b id="campaignCleared">00 / 100</b></div><div><small>JEFE FINAL</small><b>100</b></div></div>
 <div class="campaign-map-wrap"><div class="campaign-map-heading"><b>MAPA DE LA CAMPAÑA</b><span>LOS NIVELES SE DESBLOQUEAN EN ORDEN</span></div><div id="campaignGrid" class="campaign-grid" aria-label="Selección de nivel de campaña"></div></div>
-<div class="campaign-legend"><span><i class="done"></i> COMPLETADO</span><span><i class="available"></i> DISPONIBLE</span><span><i class="locked"></i> BLOQUEADO</span><span><i class="boss"></i> JEFE</span></div><p class="campaign-note" id="campaignHint">Completa el nivel 1 para abrir el camino.</p></div></section><section class="section-page" id="profilePage" aria-labelledby="profilePageTitle">
+<div class="campaign-legend"><span><i class="done"></i> COMPLETADO</span><span><i class="available"></i> DISPONIBLE</span><span><i class="locked"></i> BLOQUEADO</span><span><i class="boss"></i> JEFE</span></div><p class="campaign-note" id="campaignHint">Completa el nivel 1 para abrir el camino.</p></div></section><section class="section-page" id="profilePage" aria-labelledby="profilePageTitle" hidden>
       <header class="section-header">
         <button class="section-back" type="button" data-page="homeView">← VOLVER</button>
         <div class="section-brand"><span>♙</span><div><small>DEMON-SNIKE / CUENTA</small><b>PERFIL DEL JUGADOR</b></div></div>
@@ -194,7 +194,7 @@
         <div class="section-footnote">Guardado local activo · Tus monedas, habilidades y progreso de campaña se conservan en este dispositivo.</div>
       </div>
     </section>
-    <section class="section-page" id="skillsPage" aria-labelledby="skillsPageTitle">
+    <section class="section-page" id="skillsPage" aria-labelledby="skillsPageTitle" hidden>
       <header class="section-header">
         <button class="section-back" type="button" data-page="homeView">← VOLVER</button>
         <div class="section-brand"><span>☠</span><div><small>DEMON-SNIKE / ARSENAL</small><b>GESTIÓN DE HABILIDADES</b></div></div>
@@ -213,7 +213,7 @@
         <div class="section-footnote">Las habilidades que todavía no hayas desbloqueado aparecen en la tienda.</div>
       </div>
     </section>
-    <section class="section-page" id="shopPage" aria-labelledby="shopPageTitle">
+    <section class="section-page" id="shopPage" aria-labelledby="shopPageTitle" hidden>
       <header class="section-header">
         <button class="section-back" type="button" data-page="homeView">← VOLVER</button>
         <div class="section-brand"><span>◈</span><div><small>DEMON-SNIKE / MERCADO</small><b>ARTEFACTOS DE COMBATE</b></div></div>
@@ -230,12 +230,12 @@
         <div id="shopList" class="shop-list section-shop-list"></div>
       </div>
     </section>
-    <section class="section-page" id="skinsPage" aria-labelledby="skinsPageTitle">
+    <section class="section-page" id="skinsPage" aria-labelledby="skinsPageTitle" hidden>
       <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>✦</span><div><small>DEMON-SNIKE / APARIENCIA</small><b>BESTIARIO DEMONÍACO</b></div></div><div class="section-wallet">MONEDAS <b>◈ <span id="skinBalance">0</span></b></div></header>
       <div class="section-content"><div class="section-intro"><div class="home-kicker"><i></i> ELIGE TU ESPECIE</div><h2 id="skinsPageTitle">ELIGE TU CRIATURA</h2><p>Desbloquea apariencias con monedas. Las pieles son cosméticas y no alteran el equilibrio del combate.</p></div><div id="skinGrid" class="skin-grid"></div><div id="skinPreviewModal" class="skin-preview-modal" hidden><div class="skin-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="skinPreviewTitle"><button type="button" class="skin-preview-close" data-close-skin-preview aria-label="Cerrar vista previa">×</button><div class="home-kicker"><i></i> VISTA PREVIA · SIN COSTO</div><div id="skinPreviewStage" class="skin-preview-stage"></div><h3 id="skinPreviewTitle">Piel</h3><p id="skinPreviewDescription">Así se verá tu criatura durante la partida.</p><div class="skin-preview-actions"><button type="button" data-close-skin-preview>VOLVER</button><button type="button" id="skinPreviewAction">DESBLOQUEAR</button></div></div></div></div>
     </section>
 
-    <section class="section-page" id="heroPage" aria-labelledby="heroPageTitle">
+    <section class="section-page" id="heroPage" aria-labelledby="heroPageTitle" hidden>
       <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>♙</span><div><small>DEMON-SNIKE / HÉROE</small><b>IDENTIDAD DEL COMBATIENTE</b></div></div><div class="section-wallet">TU ARENA <b>HÉROE</b></div></header>
       <div class="section-content">
         <div class="section-intro"><div class="home-kicker"><i></i> TU LEYENDA COMIENZA AQUÍ</div><h2 id="heroPageTitle">TU HÉROE</h2><p>Consulta y prepara la criatura con la que entrarás en la arena. La apariencia y el arsenal se administran en sus propias secciones.</p></div>
@@ -246,21 +246,21 @@
         </div>
       </div>
     </section>
-    <section class="section-page" id="survivalPage" aria-labelledby="survivalPageTitle">
+    <section class="section-page" id="survivalPage" aria-labelledby="survivalPageTitle" hidden>
       <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>⚔</span><div><small>DEMON-SNIKE / MODO DE JUEGO</small><b>SUPERVIVENCIA</b></div></div><div class="section-wallet">MODO <b>ACTIVO</b></div></header>
       <div class="section-content">
         <div class="section-intro"><div class="home-kicker"><i></i> RESISTE TODO LO QUE PUEDAS</div><h2 id="survivalPageTitle">SUPERVIVENCIA</h2><p>Enfréntate a hordas crecientes, consigue monedas, evoluciona tus habilidades y supera tu propio récord. Tu progreso se guarda durante la partida.</p></div>
         <div class="section-panel mode-detail-panel"><div class="mode-detail-symbol">⚔</div><div><b>HORDA INFINITA</b><p>Sobrevive, recoge recompensas y decide cuándo guardar tu avance. Puedes continuar una partida guardada desde la pantalla principal.</p><button type="button" id="startSurvivalMode" class="home-play-button"><span>▶ COMENZAR SUPERVIVENCIA</span><small>ENTRAR A LA ARENA</small></button></div></div>
       </div>
     </section>
-    <section class="section-page" id="wavesPage" aria-labelledby="wavesPageTitle">
+    <section class="section-page" id="wavesPage" aria-labelledby="wavesPageTitle" hidden>
       <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>∞</span><div><small>DEMON-SNIKE / MODO DE JUEGO</small><b>OLEADAS INFINITAS</b></div></div><div class="section-wallet">MODO <b>PREPARACIÓN</b></div></header>
       <div class="section-content">
         <div class="section-intro"><div class="home-kicker"><i></i> UNA HORDA TRAS OTRA</div><h2 id="wavesPageTitle">OLEADAS INFINITAS</h2><p>Una modalidad independiente para medir cuánto tiempo puedes resistir ante oleadas cada vez más exigentes.</p></div>
         <div class="section-panel mode-detail-panel"><div class="mode-detail-symbol">∞</div><div><b>MODALIDAD EN PREPARACIÓN</b><p>Esta sección ya tiene su propio espacio, pero el modo de oleadas infinitas todavía no está implementado en el motor de juego. No iniciaremos una partida de supervivencia con otro nombre ni alteraremos tus guardados.</p><button type="button" class="secondary" data-page="homeView">VOLVER AL MENÚ</button></div></div>
       </div>
     </section>
-    <section class="section-page" id="settingsPage" aria-labelledby="settingsPageTitle">
+    <section class="section-page" id="settingsPage" aria-labelledby="settingsPageTitle" hidden>
       <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>⚙</span><div><small>DEMON-SNIKE / CONFIGURACIÓN</small><b>AJUSTES DEL JUEGO</b></div></div><div class="section-wallet">PREFERENCIAS <b>LOCAL</b></div></header>
       <div class="section-content"><div class="section-intro"><div class="home-kicker"><i></i> PERSONALIZA TU EXPERIENCIA</div><h2 id="settingsPageTitle">AJUSTES</h2><p>Configura rendimiento, pantalla, audio y accesibilidad. Tus preferencias se conservan en este dispositivo.</p></div>
         <section class="settings-panel" id="settingsPanel" aria-labelledby="settingsTitle">
