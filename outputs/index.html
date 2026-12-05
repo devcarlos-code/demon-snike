@@ -63,54 +63,75 @@
   </div>
   <div id="title" class="home-page">
     <div class="home-view" id="homeView">
-    <header class="home-header">
-      <div class="brand"><span class="home-mark" aria-hidden="true">☠</span><span class="brand-copy"><small>DEMON-SNIKE</small><b>ARENA DE SERPIENTES</b></span></div>
-      <nav class="top-nav" aria-label="Navegación principal"><button type="button" data-page="homeView" class="is-active">INICIO</button><button type="button" data-page="campaignPage">CAMPAÑA</button><button type="button" data-page="skillsPage">HABILIDADES</button><button type="button" data-page="skinsPage">PIELES</button><button type="button" data-page="shopPage">TIENDA</button><button type="button" data-page="profilePage" class="profile-nav">PERFIL</button></nav><div class="home-topline"><span>SUPERVIVENCIA · ACCIÓN · EVOLUCIÓN</span><button type="button" id="installApp" class="secondary">↓ INSTALAR</button></div>
-    </header>
-    <main class="home-layout">
-      <section class="home-hero" aria-labelledby="home-title">
-        <div class="home-kicker"><i></i> SOBREVIVE A LA HORDA</div>
-        <h1 id="home-title">ARENA DE<br><span>SERPIENTES</span></h1>
-        <p class="sub">Eres un demonio hambriento. <strong>Devora las hordas, evoluciona tus poderes</strong> y enfréntate al Rey Serpiente.</p>
-        <div class="home-actions"><button id="homeContinue" class="home-continue" type="button" hidden><span>CONTINUAR</span><small>RETOMA TU CACERÍA</small></button><button id="go" type="button"><span>SUPERVIVENCIA</span><small>OLEADAS SIN FIN</small></button><button id="campaignGo" type="button"><span>CAMPAÑA</span><small>100 NIVELES · PROGRESO POR ETAPAS</small></button><button class="home-drawer-link" type="button" data-page="skillsPage">✦ HABILIDADES <span class="home-nav-arrow">↗</span></button><button class="home-drawer-link shop-entry" type="button" data-page="shopPage">TIENDA <span class="home-coin-pill">◈ <b id="homeCoins">0</b></span><span class="home-nav-arrow">↗</span></button></div>
-        <div class="home-drawers">
-
-
-          <details class="home-disclosure">
-            <summary><span class="disclosure-copy"><b>INFORMACIÓN DE SUPERVIVENCIA</b><small>Estadísticas · controles · combos</small></span><span class="disclosure-mark" aria-hidden="true"></span></summary>
-            <div class="home-disclosure-body">
-              <div id="homeStats" aria-live="polite"></div>
-              <div class="how" aria-label="Controles del juego">
-                <div><b>01 · MOVER</b><span>Ratón o flechas en PC · joystick táctil en móvil</span></div>
-                <div><b>02 · HABILIDADES</b><span>Equipa cuatro de las 18 habilidades disponibles.</span></div>
-                <div><b>03 · COMBOS</b><span>Seis fusiones cambian según tu arsenal equipado.</span></div>
+      <header class="home-header">
+        <a class="brand" href="#" aria-label="Demon-Snike, inicio">
+          <span class="home-mark" aria-hidden="true">☠</span>
+          <span class="brand-copy"><small>DEMON-SNIKE</small><b>ARENA DE SERPIENTES</b></span>
+        </a>
+        <nav class="top-nav" aria-label="Navegación principal">
+          <button type="button" data-page="homeView" class="is-active">▶ JUGAR</button>
+          <button type="button" data-page="profilePage">♙ HÉROE</button>
+          <button type="button" data-page="skinsPage">▦ COLECCIÓN</button>
+          <button type="button" data-page="shopPage">🛒 TIENDA</button>
+          <button type="button" data-page="profilePage" data-open-settings>⚙ AJUSTES</button>
+          <button type="button" data-page="profilePage" class="profile-nav" aria-label="Perfil">◎</button>
+        </nav>
+        <div class="home-topline"><span>SUPERVIVENCIA · ACCIÓN · EVOLUCIÓN</span><button type="button" id="installApp" class="secondary">↓ INSTALAR</button></div>
+      </header>
+      <main class="home-layout">
+        <section class="home-hero" aria-labelledby="home-title">
+          <div class="home-kicker"><i></i> SOBREVIVE A LA HORDA</div>
+          <h1 id="home-title">ARENA DE<br><span>SERPIENTES</span></h1>
+          <p class="sub">Eres un demonio hambriento. <strong>Devora las hordas, evoluciona tus poderes</strong> y enfréntate al Rey Serpiente.</p>
+          <div class="home-primary-actions">
+            <button id="go" type="button" class="home-play-button"><span>▶ JUGAR AHORA</span><small>ENTRA EN LA ARENA</small></button>
+            <button id="homeContinue" class="home-continue" type="button" hidden><span>CONTINUAR PARTIDA</span><small>RETOMA TU CACERÍA</small></button>
+          </div>
+          <div class="home-mode-grid">
+            <button id="campaignGo" class="home-mode-card campaign-mode" type="button"><span class="mode-icon">⚑</span><b>CAMPAÑA</b><small>100 niveles</small></button>
+            <button id="goSurvivalShortcut" class="home-mode-card survival-mode" type="button"><span class="mode-icon">⚔</span><b>SUPERVIVENCIA</b><small>Hordas crecientes</small></button>
+            <button id="goWavesShortcut" class="home-mode-card waves-mode" type="button"><span class="mode-icon">∞</span><b>OLEADAS INFINITAS</b><small>Resiste cuanto puedas</small></button>
+          </div>
+          <div class="home-drawers">
+            <details class="home-disclosure">
+              <summary><span class="disclosure-copy"><b>INFORMACIÓN DE SUPERVIVENCIA</b><small>Estadísticas · controles · combos</small></span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <div class="home-disclosure-body">
+                <div id="homeStats" aria-live="polite"></div>
+                <div class="how" aria-label="Controles del juego">
+                  <div><b>01 · MOVER</b><span>Ratón o flechas en PC · joystick táctil en móvil</span></div>
+                  <div><b>02 · HABILIDADES</b><span>Equipa cuatro de las 18 habilidades disponibles.</span></div>
+                  <div><b>03 · COMBOS</b><span>Seis fusiones cambian según tu arsenal equipado.</span></div>
+                </div>
               </div>
-            </div>
-          </details>
-          <details class="home-disclosure session-disclosure">
-            <summary><span class="disclosure-copy"><b>PARTIDAS GUARDADAS</b><small>Retoma o repite una cacería</small></span><span id="homeSessionCount" class="disclosure-count">00</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
-            <div class="home-disclosure-body">
-              <div class="sessions-heading"><div class="eyebrow">TU PROGRESO</div><h2 id="sessions-title">TUS PARTIDAS</h2><p>Elige una sesión para volver a la arena.</p></div>
-              <div id="sessionList"></div>
-              <div class="save-note"><span aria-hidden="true">✦</span> Guardado automático en este dispositivo</div>
-            </div>
-          </details>
-        </div>
+            </details>
+            <details class="home-disclosure session-disclosure">
+              <summary><span class="disclosure-copy"><b>PARTIDAS GUARDADAS</b><small>Retoma o repite una cacería</small></span><span id="homeSessionCount" class="disclosure-count">00</span><span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <div class="home-disclosure-body">
+                <div class="sessions-heading"><div class="eyebrow">TU PROGRESO</div><h2 id="sessions-title">TUS PARTIDAS</h2><p>Elige una sesión para volver a la arena.</p></div>
+                <div id="sessionList"></div>
+                <div class="save-note"><span aria-hidden="true">✦</span> Guardado automático en este dispositivo</div>
+              </div>
+            </details>
+          </div>
+        </section>
+        <aside class="home-showcase" aria-label="Resumen de la arena">
+          <div class="showcase-top"><span class="showcase-live"><i></i> TEMPORADA 1</span><span class="showcase-code">LA ARENA ESTÁ ABIERTA</span></div>
+          <div class="showcase-art" aria-hidden="true">
+            <div class="arena-rune"></div><div class="arena-ring ring-a"></div><div class="arena-ring ring-b"></div>
+            <div class="arena-serpent">〰</div><div class="arena-flame flame-a"></div><div class="arena-flame flame-b"></div>
+          </div>
+          <div class="showcase-caption"><span>EL DESAFÍO COMIENZA</span><b>DOMINA LA ARENA.</b><p>Cada oleada te acerca al Rey Serpiente. Cada elección define tu forma de combatir.</p></div>
+          <div class="showcase-stats">
+            <div><b>18</b><span>HABILIDADES</span></div><div><b>06</b><span>COMBOS</span></div><div><b>100</b><span>NIVELES</span></div>
+          </div>
+          <div class="showcase-bottom"><span>TU TESORO</span><b>◈ <strong id="homeCoins">0</strong> MONEDAS <i>↗</i></b></div>
+        </aside>
+      </main>
+      <section class="home-shortcuts" aria-label="Accesos rápidos">
+        <button type="button" data-page="skillsPage"><span>ϟ</span><b>HABILIDADES</b><small>Mejora y combina poderes</small><i>›</i></button>
+        <button type="button" data-page="skinsPage"><span>◇</span><b>PIELES</b><small>Personaliza tu serpiente</small><i>›</i></button>
+        <button type="button" data-page="profilePage"><span>♜</span><b>PROGRESO</b><small>Estadísticas y récords</small><i>›</i></button>
       </section>
-      <aside class="home-showcase" aria-label="Resumen de la arena">
-        <div class="showcase-top"><span class="showcase-live"><i></i> SISTEMA ACTIVO</span><span class="showcase-code">DS-018 / ARENA</span></div>
-        <div class="showcase-art">
-          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div>
-          <div class="art-core" aria-hidden="true"><span>☠</span><small>DEMON<br>CORE</small></div>
-          <div class="art-sigil sigil-a">✦</div><div class="art-sigil sigil-b">⌁</div><div class="art-sigil sigil-c">✧</div>
-        </div>
-        <div class="showcase-caption"><span>EL DESAFÍO COMIENZA</span><b>DOMINA LA ARENA.</b><p>Cada oleada te acerca al Rey Serpiente. Cada elección define tu forma de combatir.</p></div>
-        <div class="showcase-stats">
-          <div><b>18</b><span>HABILIDADES</span></div><div><b>06</b><span>COMBOS</span></div><div><b>∞</b><span>EVOLUCIONES</span></div>
-        </div>
-        <div class="showcase-bottom"><span>OBJETIVO PRINCIPAL</span><b>DERROTA AL REY SERPIENTE <i>↗</i></b></div>
-      </aside>
-    </main>
     </div>
     <section class="section-page campaign-page" id="campaignPage" aria-labelledby="campaignPageTitle">
 <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>☠</span><div><small>DEMON-SNIKE / CAMPAÑA</small><b>CAMINO DE CONQUISTA</b></div></div><div class="section-wallet">PROGRESO <b id="campaignProgress">00/100</b></div></header>
@@ -170,14 +191,14 @@
           </div>
           <div id="achvList" class="achv-list"></div>
         </section>
-        <section class="settings-panel" aria-labelledby="settingsTitle">
+        <section class="settings-panel" id="settingsPanel" aria-labelledby="settingsTitle">
           <div class="settings-head">
             <div class="settings-head-copy"><b id="settingsTitle">AJUSTES DEL JUEGO</b><small>RENDIMIENTO · PANTALLA · AUDIO · ACCESIBILIDAD</small></div>
             <button type="button" id="resetSettings" class="settings-reset">RESTABLECER</button>
           </div>
 
-          <div class="settings-section">
-            <div class="settings-section-head"><span aria-hidden="true">⚙</span><b>RENDIMIENTO</b><small>Carga sobre tu dispositivo y velocidad</small></div>
+          <details class="settings-section settings-accordion" open>
+            <summary class="settings-section-head"><span aria-hidden="true">⚙</span><b>RENDIMIENTO</b><small>Carga sobre tu dispositivo y velocidad</small></summary>
             <div class="settings-row">
               <div class="settings-copy"><b>Calidad gráfica</b><small>Subir la calidad exige más recursos del dispositivo</small></div>
               <div class="settings-seg" role="radiogroup" aria-label="Calidad gráfica">
@@ -203,10 +224,10 @@
               <div class="settings-copy"><b>Mostrar FPS</b><small>Contador de fotogramas por segundo en pantalla</small></div>
               <button type="button" class="settings-switch" data-toggle="fps" role="switch" aria-checked="false"><i aria-hidden="true"></i><span>DESACTIVADO</span></button>
             </div>
-          </div>
+          </details>
 
-          <div class="settings-section">
-            <div class="settings-section-head"><span aria-hidden="true">▢</span><b>PANTALLA</b><small>Interfaz y elementos visibles durante la partida</small></div>
+          <details class="settings-section settings-accordion">
+            <summary class="settings-section-head"><span aria-hidden="true">▢</span><b>PANTALLA</b><small>Interfaz y elementos visibles durante la partida</small></summary>
             <div class="settings-row">
               <div class="settings-copy"><b>Minimapa (radar)</b><small>Radar con tu posición y la de los enemigos</small></div>
               <button type="button" class="settings-switch" data-toggle="minimap" role="switch" aria-checked="true"><i aria-hidden="true"></i><span>ACTIVADO</span></button>
@@ -215,10 +236,10 @@
               <div class="settings-copy"><b>Alto contraste</b><small>Refuerza bordes, textos e íconos de la interfaz</small></div>
               <button type="button" class="settings-switch" data-toggle="contrast" role="switch" aria-checked="false"><i aria-hidden="true"></i><span>DESACTIVADO</span></button>
             </div>
-          </div>
+          </details>
 
-          <div class="settings-section">
-            <div class="settings-section-head"><span aria-hidden="true">♪</span><b>AUDIO</b><small>Sonido y música del juego</small></div>
+          <details class="settings-section settings-accordion">
+            <summary class="settings-section-head"><span aria-hidden="true">♪</span><b>AUDIO</b><small>Sonido y música del juego</small></summary>
             <div class="settings-row">
               <div class="settings-copy"><b>Sonido general</b><small>Activa o silencia todo el audio del juego</small></div>
               <button type="button" class="settings-switch" data-toggle="sound" role="switch" aria-checked="true"><i aria-hidden="true"></i><span>ACTIVADO</span></button>
@@ -231,15 +252,15 @@
               <div class="settings-copy"><b>Efectos de sonido</b><small>Volumen de golpes, disparos y explosiones</small></div>
               <div class="settings-range"><input type="range" min="0" max="100" step="1" value="80" data-range="sfxVolume" aria-label="Volumen de efectos"><output>80</output></div>
             </div>
-          </div>
+          </details>
 
-          <div class="settings-section">
-            <div class="settings-section-head"><span aria-hidden="true">◐</span><b>ACCESIBILIDAD</b><small>Comodidad y control de la experiencia</small></div>
+          <details class="settings-section settings-accordion">
+            <summary class="settings-section-head"><span aria-hidden="true">◐</span><b>ACCESIBILIDAD</b><small>Comodidad y control de la experiencia</small></summary>
             <div class="settings-row">
               <div class="settings-copy"><b>Reducir movimiento</b><small>Atenúa animaciones y destellos fuertes</small></div>
               <button type="button" class="settings-switch" data-toggle="reduceMotion" role="switch" aria-checked="false"><i aria-hidden="true"></i><span>DESACTIVADO</span></button>
             </div>
-          </div>
+          </details>
         </section>
         <div class="section-footnote">Guardado local activo · Tus monedas, habilidades y progreso de campaña se conservan en este dispositivo.</div>
       </div>
@@ -288,6 +309,16 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./auth.js"></script>
   <script src="./cloud-sync.js"></script>
+  
+  <script>
+    document.addEventListener('toggle', event => {
+      if (!event.target.matches('.settings-accordion') || !event.target.open) return;
+      document.querySelectorAll('.settings-accordion[open]').forEach(item => { if (item !== event.target) item.open = false; });
+    }, true);
+    document.getElementById('goSurvivalShortcut')?.addEventListener('click', () => document.getElementById('go')?.click());
+    document.getElementById('goWavesShortcut')?.addEventListener('click', () => document.getElementById('go')?.click());
+    document.querySelector('[data-open-settings]')?.addEventListener('click', () => requestAnimationFrame(() => document.getElementById('settingsPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
+  </script>
   <script src="./game.js"></script>
 
 </body>
