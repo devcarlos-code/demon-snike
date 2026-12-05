@@ -2713,3 +2713,23 @@ body.reduce-motion #title.home-page::after,body.reduce-motion .home-mark::after,
 @media(prefers-reduced-motion:reduce){#homeParticlesCanvas{display:none!important}#title.home-page *,#title.home-page *::before,#title.home-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 body.reduce-motion #homeParticlesCanvas{display:none!important}
 body.reduce-motion #title.home-page *,body.reduce-motion #title.home-page *::before,body.reduce-motion #title.home-page *::after{animation:none!important;transition:none!important}
+
+/* Portada: ilustración principal de snike.png, manteniendo contraste para los controles. */
+#title.home-page{
+  background-image:
+    linear-gradient(90deg,rgba(4,8,16,.88) 0%,rgba(4,8,16,.62) 42%,rgba(4,8,16,.28) 100%),
+    linear-gradient(0deg,rgba(4,8,16,.62) 0%,rgba(4,8,16,.08) 58%,rgba(4,8,16,.42) 100%),
+    url("./assets/snike.png") !important;
+  background-size:cover,cover,cover;
+  background-position:center,center,center;
+  background-repeat:no-repeat;
+}
+@media(max-width:650px){
+  #title.home-page{
+    background-image:
+      linear-gradient(180deg,rgba(4,8,16,.72) 0%,rgba(4,8,16,.48) 48%,rgba(4,8,16,.78) 100%),
+      url("./assets/snike.png") !important;
+    background-size:cover,auto 100%;
+    background-position:center,58% center;
+  }
+}
