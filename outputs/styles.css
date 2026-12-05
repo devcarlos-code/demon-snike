@@ -2436,3 +2436,119 @@ body.reduce-motion #title.home-page::after,body.reduce-motion .home-mark::after,
     margin-top: 14px;
   }
 }
+
+
+/* ===== PORTADA RECONSTRUIDA: composición de la referencia ===== */
+#title.home-page{
+  display:block!important;grid-template-rows:none!important;
+  min-height:100vh;height:auto;padding:0!important;margin:0!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  color:#edf8ff!important;
+  background:
+    linear-gradient(90deg,rgba(2,9,19,.78) 0%,rgba(2,9,19,.50) 47%,rgba(2,9,19,.42) 100%),
+    linear-gradient(180deg,rgba(2,8,17,.42) 0%,rgba(2,8,17,.16) 42%,rgba(2,8,17,.88) 100%),
+    url('./assets/demon-snike-arena-bg.svg') center 42%/cover fixed!important;
+}
+#title.home-page:before{
+  opacity:.10!important;mask-image:none!important;-webkit-mask-image:none!important;
+  background-image:linear-gradient(rgba(95,190,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(95,190,255,.055) 1px,transparent 1px)!important;
+  background-size:48px 48px!important;
+}
+#title.home-page:after{opacity:.07!important}
+#title.home-page>.home-view{display:flex!important;flex-direction:column!important;min-height:100vh!important;height:auto!important;background:transparent!important}
+#title.home-page .home-header{
+  position:sticky!important;top:0;z-index:50;width:100%;box-sizing:border-box;
+  display:grid!important;grid-template-columns:minmax(250px,auto) minmax(0,1fr);
+  align-items:center;gap:20px;padding:12px clamp(20px,4.2vw,64px)!important;
+  background:linear-gradient(180deg,rgba(2,12,25,.97),rgba(3,14,28,.88))!important;
+  border-bottom:1px solid rgba(49,215,255,.58)!important;
+  box-shadow:0 10px 34px rgba(0,0,0,.42)!important;
+}
+#title.home-page .brand{min-width:0!important}
+#title.home-page .top-nav{display:flex!important;justify-content:flex-end;align-items:center;gap:clamp(5px,1.1vw,18px);min-width:0}
+#title.home-page .top-nav button{white-space:nowrap;min-height:46px;padding:9px clamp(9px,1.3vw,20px)!important;border:1px solid transparent!important;border-radius:10px;background:transparent!important;color:#d9edff!important;font:700 clamp(10px,1vw,15px) Arial,sans-serif!important;letter-spacing:.035em}
+#title.home-page .top-nav button.is-active,#title.home-page .top-nav button:hover{border-color:#21c9f2!important;background:linear-gradient(135deg,rgba(0,184,235,.32),rgba(14,43,78,.72))!important;box-shadow:0 0 22px rgba(0,205,255,.22)!important}
+#title.home-page .home-topline{grid-column:1/-1;display:flex!important;align-items:center;justify-content:space-between;margin-top:-5px;color:#80aeca!important;font:700 9px Arial,sans-serif;letter-spacing:.22em}
+#title.home-page .home-layout{
+  width:min(1440px,92vw)!important;max-width:1440px;margin:0 auto!important;
+  min-height:0!important;height:auto!important;flex:0 0 auto!important;
+  padding:clamp(46px,7vh,86px) 0 34px!important;
+  display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr)!important;
+  align-items:center!important;gap:clamp(30px,5vw,76px)!important;
+}
+#title.home-page .home-hero{max-width:none!important;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:0!important}
+#title.home-page .home-kicker{margin:0 0 20px!important;color:#50e4ff!important;font-size:12px!important;letter-spacing:.32em!important}
+#title.home-page #home-title{margin:0 0 22px!important;font-size:clamp(58px,7.4vw,104px)!important;line-height:.91!important;letter-spacing:-.055em!important;text-shadow:0 8px 34px #000b,0 0 32px #007bba33!important}
+#title.home-page #home-title span{color:#51dcff!important;text-shadow:0 0 28px #00bfff66!important}
+#title.home-page .home-hero>.sub{max-width:650px!important;margin:0!important;color:#e0efff!important;font:400 clamp(16px,1.55vw,22px)/1.55 Arial,sans-serif!important;text-shadow:0 2px 12px #000}
+#title.home-page .home-hero>.sub strong{color:#fff!important}
+#title.home-page .home-primary-actions{width:100%;display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 30px!important}
+#title.home-page .home-play-button{width:min(100%,490px)!important;min-height:88px!important;border:2px solid #51efff!important;border-radius:18px!important;background:linear-gradient(110deg,#00b9e9e8,#006da8e8 54%,#112e66f0)!important;box-shadow:0 0 0 2px #00cfff33,0 0 34px #00cfff77,inset 0 1px #ffffff88!important;transform:skewX(-2deg)}
+#title.home-page .home-play-button span{font-size:clamp(23px,2.7vw,34px)!important;letter-spacing:.06em}
+#title.home-page .home-play-button small{font-size:11px!important;letter-spacing:.2em}
+#title.home-page .home-mode-grid{width:100%;max-width:760px!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;margin:0!important}
+#title.home-page .home-mode-card{min-width:0;min-height:124px!important;padding:16px 10px!important;border:1px solid #22d5f4!important;border-radius:17px!important;background:linear-gradient(145deg,rgba(7,38,65,.94),rgba(3,15,32,.92))!important;box-shadow:0 12px 30px #0007,inset 0 1px #ffffff22!important}
+#title.home-page .home-mode-card b{font-size:clamp(11px,1.05vw,15px)!important;text-align:center}
+#title.home-page .home-mode-card small{font-size:13px!important}
+#title.home-page .home-showcase{
+  min-height:0!important;width:100%;box-sizing:border-box;padding:22px!important;
+  border:1px solid #50e5ff!important;border-radius:22px!important;
+  background:linear-gradient(145deg,rgba(4,26,47,.91),rgba(2,9,23,.94))!important;
+  box-shadow:0 0 0 1px #00cfff33,0 18px 60px #0009,0 0 42px #008bcb44!important;
+}
+#title.home-page .home-showcase:before{background:linear-gradient(135deg,rgba(0,198,255,.12),transparent 48%,rgba(119,68,255,.12))!important}
+#title.home-page .showcase-top{font-size:11px!important;color:#8ddcf5!important}
+#title.home-page .showcase-art{
+  height:210px!important;margin:14px -8px 14px!important;
+  background:linear-gradient(180deg,rgba(2,12,25,.05),rgba(2,12,25,.46)),url('./assets/demon-snike-arena-bg.svg') center 47%/cover!important;
+  border:1px solid rgba(57,211,255,.25);border-radius:12px;box-shadow:inset 0 0 38px #00101e;
+}
+#title.home-page .showcase-art:before{display:none!important}
+#title.home-page .arena-rune,#title.home-page .arena-ring,#title.home-page .arena-serpent,#title.home-page .arena-flame{display:none!important}
+#title.home-page .showcase-caption span{font-size:11px!important;letter-spacing:.2em!important}
+#title.home-page .showcase-caption b{font-size:clamp(22px,2.1vw,30px)!important}
+#title.home-page .showcase-caption p{font-size:14px!important;line-height:1.55!important;color:#b5d0e5!important}
+#title.home-page .showcase-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;border-top:1px solid #1c6687!important;border-bottom:1px solid #1c6687!important}
+#title.home-page .home-stat{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:13px 10px!important;border-bottom:1px solid #17445f!important;background:transparent!important}
+#title.home-page .home-stat:nth-child(odd){border-right:1px solid #17445f!important}
+#title.home-page .home-stat b{color:#f0fbff!important;font:800 22px Arial,sans-serif!important}
+#title.home-page .home-stat small{color:#8ebbd5!important;font:700 9px Arial,sans-serif!important;letter-spacing:.1em}
+#title.home-page .home-continue{width:100%!important;min-height:66px!important;margin:18px 0 0!important;border:1px solid #5deaff!important;border-radius:14px!important;background:linear-gradient(100deg,#006f99,#102d59)!important;color:#f2fbff!important;box-shadow:0 0 24px #00cfff33!important}
+#title.home-page .home-continue[hidden]{display:none!important}
+#title.home-page .home-continue span{font:800 20px Arial,sans-serif!important;letter-spacing:.08em}
+#title.home-page .showcase-bottom{padding-top:17px!important;font-size:10px!important}
+#title.home-page .home-shortcuts{width:min(1440px,92vw)!important;margin:0 auto 30px!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+#title.home-page .home-shortcuts button{min-height:104px!important;padding:16px 22px!important;border:1px solid #25d4f2!important;border-radius:17px!important;background:linear-gradient(110deg,rgba(5,35,59,.95),rgba(3,15,32,.96))!important;box-shadow:0 12px 30px #0007!important}
+#title.home-page .home-drawers{width:min(1200px,92vw)!important;max-width:none!important;margin:0 auto 46px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+#title.home-page .home-disclosure{background:linear-gradient(145deg,rgba(6,24,43,.95),rgba(2,11,25,.95))!important;border-color:#1b9fc9!important}
+@media(max-width:1050px){
+ #title.home-page .home-header{grid-template-columns:1fr!important;gap:10px!important}
+ #title.home-page .top-nav{grid-row:2;justify-content:flex-start;overflow-x:auto;padding-bottom:4px}
+ #title.home-page .home-topline{grid-row:3;margin-top:0}
+ #title.home-page .home-layout{grid-template-columns:minmax(0,1fr)!important;width:min(900px,92vw)!important;padding-top:42px!important;gap:28px!important}
+ #title.home-page .home-hero{align-items:flex-start}
+ #title.home-page .home-showcase{max-width:none}
+ #title.home-page .home-shortcuts{width:min(900px,92vw)!important}
+}
+@media(max-width:650px){
+ #title.home-page .home-header{padding:10px 4vw!important}
+ #title.home-page .brand-copy b{font-size:14px!important}
+ #title.home-page .top-nav button{min-height:40px;padding:8px 11px!important;font-size:10px!important}
+ #title.home-page .home-layout{width:92vw!important;padding:34px 0 24px!important;gap:22px!important}
+ #title.home-page #home-title{font-size:clamp(46px,12vw,70px)!important}
+ #title.home-page .home-primary-actions{margin:22px 0!important}
+ #title.home-page .home-play-button{min-height:72px!important}
+ #title.home-page .home-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #title.home-page .home-mode-card{min-height:105px!important}
+ #title.home-page .home-mode-card:last-child{grid-column:1/-1}
+ #title.home-page .home-showcase{padding:15px!important}
+ #title.home-page .showcase-art{height:165px!important}
+ #title.home-page .home-stat{padding:10px 7px!important}
+ #title.home-page .home-stat b{font-size:18px!important}
+ #title.home-page .home-shortcuts{width:92vw!important;grid-template-columns:1fr!important;gap:10px!important;margin-bottom:20px!important}
+ #title.home-page .home-shortcuts button{min-height:82px!important}
+ #title.home-page .home-drawers{width:92vw!important;grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #title.home-page .home-mark:after{animation:none!important}
+}

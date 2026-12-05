@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Arena nocturna de piedra con estandartes violetas, llamas azules y un dragón espectral">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#03172c"/><stop offset=".52" stop-color="#075080"/><stop offset="1" stop-color="#071a32"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#0ca8ee" stop-opacity=".62"/><stop offset="1" stop-color="#05203a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#17496c"/><stop offset=".48" stop-color="#092943"/><stop offset="1" stop-color="#03101f"/></linearGradient>
+ <linearGradient id="flag" x2="0" y2="1"><stop stop-color="#7946d9"/><stop offset="1" stop-color="#251b69"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#16466b"/><stop offset="1" stop-color="#020914"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="32"/></filter>
+ <filter id="shine"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="arch"><path d="M0 0h118v190H0z" fill="#06182b"/><path d="M16 190V82a43 43 0 0 1 86 0v108z" fill="#031326"/><path d="M8 0h102v13H8z" fill="#286184" opacity=".55"/><path d="M10 18h10v165H10zm88 0h10v165H98z" fill="#36769a" opacity=".35"/></g>
+ <g id="flame"><path d="M0 0C-28-35 5-49 2-84 37-46 29-18 0 0Z" fill="#04cfff" filter="url(#shine)"/><path d="M0-5C-12-28 8-40 7-57 23-28 15-11 0-5Z" fill="#c6faff"/></g>
+</defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<ellipse cx="800" cy="350" rx="760" ry="470" fill="url(#glow)"/>
+<g fill="#0a3960" opacity=".6" filter="url(#blur)"><path d="M0 170Q160 20 330 150T690 120T1100 100T1600 145V470H0Z"/><path d="M0 330Q260 190 510 320T980 260T1600 310V540H0Z"/></g>
+<!-- Espectro del dragón -->
+<g transform="translate(800 205)" fill="#087fbd" fill-opacity=".32" stroke="#20bfff" stroke-opacity=".72" stroke-width="5" filter="url(#shine)">
+ <path d="M-210 20Q-135-135 65-132Q180-130 285-45Q195-85 126-37Q70 6 55 90Q30 38 5 17Q-52-25-112 13Q-152 41-174 90L-200 64L-246 76L-226 37Z"/>
+ <path d="M-215 25Q-290-95-340-60Q-284-48-270 30Q-330-10-368 20Q-282 15-240 95" fill="none" stroke-width="13"/>
+ <path d="M-198 53L-156 145L-127 73M-164 57L-123 132L-99 49M-128 46L-85 112L-61 38" fill="none" stroke-width="8"/>
+ <circle cx="-172" cy="25" r="8" fill="#9bf4ff" stroke="none"/>
+</g>
+<!-- Muralla circular y torres -->
+<path d="M-30 430Q800 125 1630 430V760H-30Z" fill="url(#stone)" stroke="#28658b" stroke-width="12"/>
+<path d="M-20 470Q800 205 1620 470" fill="none" stroke="#4d91b4" stroke-width="10" opacity=".45"/>
+<g opacity=".98">
+ <use href="#arch" x="28" y="390" transform="scale(1 1.072)"/><use href="#arch" x="157" y="385" transform="scale(1 1.06)"/><use href="#arch" x="286" y="380" transform="scale(1 1.048)"/><use href="#arch" x="415" y="375" transform="scale(1 1.036)"/><use href="#arch" x="544" y="370" transform="scale(1 1.024)"/><use href="#arch" x="673" y="365" transform="scale(1 1.012)"/><use href="#arch" x="802" y="360" transform="scale(1 1)"/><use href="#arch" x="931" y="365" transform="scale(1 1.012)"/><use href="#arch" x="1060" y="370" transform="scale(1 1.024)"/><use href="#arch" x="1189" y="375" transform="scale(1 1.036)"/><use href="#arch" x="1318" y="380" transform="scale(1 1.048)"/><use href="#arch" x="1447" y="385" transform="scale(1 1.06)"/><use href="#arch" x="1576" y="390" transform="scale(1 1.072)"/>
+</g>
+<g fill="#0b2740" stroke="#36789b" stroke-width="5" opacity=".95">
+ <path d="M-10 365h90v-25h-90z M-2 340v-70h18v70 M52 340v-70h18v70"/><path d="M114 365h90v-25h-90z M122 340v-70h18v70 M176 340v-70h18v70"/><path d="M238 365h90v-25h-90z M246 340v-70h18v70 M300 340v-70h18v70"/><path d="M362 365h90v-25h-90z M370 340v-70h18v70 M424 340v-70h18v70"/><path d="M486 365h90v-25h-90z M494 340v-70h18v70 M548 340v-70h18v70"/><path d="M610 365h90v-25h-90z M618 340v-70h18v70 M672 340v-70h18v70"/><path d="M734 365h90v-25h-90z M742 340v-70h18v70 M796 340v-70h18v70"/><path d="M858 365h90v-25h-90z M866 340v-70h18v70 M920 340v-70h18v70"/><path d="M982 365h90v-25h-90z M990 340v-70h18v70 M1044 340v-70h18v70"/><path d="M1106 365h90v-25h-90z M1114 340v-70h18v70 M1168 340v-70h18v70"/><path d="M1230 365h90v-25h-90z M1238 340v-70h18v70 M1292 340v-70h18v70"/><path d="M1354 365h90v-25h-90z M1362 340v-70h18v70 M1416 340v-70h18v70"/><path d="M1478 365h90v-25h-90z M1486 340v-70h18v70 M1540 340v-70h18v70"/><path d="M1602 365h90v-25h-90z M1610 340v-70h18v70 M1664 340v-70h18v70"/>
+</g>
+<!-- Estandartes -->
+<g stroke="#9b75ff" stroke-opacity=".6" stroke-width="3" fill="url(#flag)">
+ <path d="M105 465h92v168l-46 60-46-60z"/><path d="M365 465h92v168l-46 60-46-60z"/><path d="M625 465h92v168l-46 60-46-60z"/><path d="M885 465h92v168l-46 60-46-60z"/><path d="M1145 465h92v168l-46 60-46-60z"/><path d="M1405 465h92v168l-46 60-46-60z"/>
+</g>
+<g fill="#b79aff" opacity=".85" font-family="Georgia" font-size="70" text-anchor="middle">
+ <text x="151" y="590">?</text><text x="411" y="590">?</text><text x="671" y="590">?</text><text x="931" y="590">?</text><text x="1191" y="590">?</text><text x="1451" y="590">?</text>
+</g>
+<!-- Suelo y plataforma -->
+<path d="M0 710Q800 570 1600 710V1000H0Z" fill="url(#floor)"/>
+<ellipse cx="800" cy="780" rx="570" ry="170" fill="none" stroke="#00cfff" stroke-width="12" opacity=".75" filter="url(#shine)"/>
+<ellipse cx="800" cy="780" rx="410" ry="116" fill="none" stroke="#8c59ff" stroke-width="9" opacity=".8" filter="url(#shine)"/>
+<ellipse cx="800" cy="780" rx="250" ry="68" fill="none" stroke="#16dfff" stroke-width="6" opacity=".9"/>
+<path d="M800 720l62 60-62 60-62-60z" fill="#00bfff" fill-opacity=".14" stroke="#36eaff" stroke-width="5" filter="url(#shine)"/>
+<path d="M0 880L800 770l800 110M0 950l800-170 800 170" stroke="#24749a" stroke-opacity=".35" stroke-width="4" fill="none"/>
+<!-- Braseros -->
+<g transform="translate(170 720)"><path d="M-35 0h70l-10 75h-50z" fill="#0b2b45" stroke="#276487" stroke-width="5"/><use href="#flame" y="-12"/></g><g transform="translate(510 720)"><path d="M-35 0h70l-10 75h-50z" fill="#0b2b45" stroke="#276487" stroke-width="5"/><use href="#flame" y="-12"/></g><g transform="translate(1090 720)"><path d="M-35 0h70l-10 75h-50z" fill="#0b2b45" stroke="#276487" stroke-width="5"/><use href="#flame" y="-12"/></g><g transform="translate(1430 720)"><path d="M-35 0h70l-10 75h-50z" fill="#0b2b45" stroke="#276487" stroke-width="5"/><use href="#flame" y="-12"/></g>
+<rect width="1600" height="1000" fill="url(#sky)" opacity=".12"/>
+</svg>
