@@ -2576,3 +2576,7 @@ body.reduce-motion #title.home-page::after,body.reduce-motion .home-mark::after,
  .mode-detail-panel{grid-template-columns:1fr}
  .mode-detail-symbol{width:100px;font-size:58px}
 }
+
+/* Fail-safe: una sola vista visible dentro del menú principal */
+#title [hidden]{display:none!important}
+#title>.section-page[aria-hidden="true"]{display:none!important}
