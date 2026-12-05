@@ -70,11 +70,11 @@
         </a>
         <nav class="top-nav" aria-label="Navegación principal">
           <button type="button" data-page="homeView" class="is-active">▶ JUGAR</button>
-          <button type="button" data-page="profilePage">♙ HÉROE</button>
+          <button type="button" data-page="heroPage">♙ HÉROE</button>
           <button type="button" data-page="skinsPage">▦ COLECCIÓN</button>
           <button type="button" data-page="shopPage">🛒 TIENDA</button>
-          <button type="button" data-page="profilePage" data-open-settings>⚙ AJUSTES</button>
-          <button type="button" data-page="profilePage" class="profile-nav" aria-label="Perfil">◎</button>
+          <button type="button" data-page="settingsPage">⚙ AJUSTES</button>
+          <button type="button" data-page="profilePage" class="profile-nav" aria-label="Perfil y cuenta">◎</button>
         </nav>
         <div class="home-topline"><span>SUPERVIVENCIA · ACCIÓN · EVOLUCIÓN</span><button type="button" id="installApp" class="secondary">↓ INSTALAR</button></div>
       </header>
@@ -89,8 +89,8 @@
           </div>
           <div class="home-mode-grid">
             <button id="campaignGo" class="home-mode-card campaign-mode" type="button"><span class="mode-icon">⚑</span><b>CAMPAÑA</b><small>100 niveles</small></button>
-            <button id="goSurvivalShortcut" class="home-mode-card survival-mode" type="button"><span class="mode-icon">⚔</span><b>SUPERVIVENCIA</b><small>Hordas crecientes</small></button>
-            <button id="goWavesShortcut" class="home-mode-card waves-mode" type="button"><span class="mode-icon">∞</span><b>OLEADAS INFINITAS</b><small>Resiste cuanto puedas</small></button>
+            <button id="goSurvivalShortcut" data-page="survivalPage" class="home-mode-card survival-mode" type="button"><span class="mode-icon">⚔</span><b>SUPERVIVENCIA</b><small>Hordas crecientes</small></button>
+            <button id="goWavesShortcut" data-page="wavesPage" class="home-mode-card waves-mode" type="button"><span class="mode-icon">∞</span><b>OLEADAS INFINITAS</b><small>Resiste cuanto puedas</small></button>
           </div>
         </section>
         <aside class="home-showcase" aria-label="Resumen de la arena">
@@ -190,6 +190,80 @@
           </div>
           <div id="achvList" class="achv-list"></div>
         </section>
+        
+        <div class="section-footnote">Guardado local activo · Tus monedas, habilidades y progreso de campaña se conservan en este dispositivo.</div>
+      </div>
+    </section>
+    <section class="section-page" id="skillsPage" aria-labelledby="skillsPageTitle">
+      <header class="section-header">
+        <button class="section-back" type="button" data-page="homeView">← VOLVER</button>
+        <div class="section-brand"><span>☠</span><div><small>DEMON-SNIKE / ARSENAL</small><b>GESTIÓN DE HABILIDADES</b></div></div>
+        <div class="section-wallet">ARSENAL <b id="equippedCount">04/04</b></div>
+      </header>
+      <div class="section-content">
+        <div class="section-intro"><div class="home-kicker"><i></i> CONFIGURA TU ESTILO DE COMBATE</div><h2 id="skillsPageTitle">TU ARSENAL</h2><p>Asigna una habilidad a cada espacio. Combina tus poderes para desbloquear diferentes combos durante la partida.</p></div>
+        <div class="section-panel skill-panel">
+          <div class="section-panel-heading"><div><b>ESPACIOS ACTIVOS</b><small>Arrastra tus habilidades para construir tu estilo</small></div><span class="section-tag">LOADOUT 04</span></div>
+          <div class="home-disclosure-body">
+              <p class="armory-note">Arrastra una habilidad desbloqueada a cualquier espacio. Puedes moverla, sustituirla o devolverla al inventario.</p>
+              <div id="loadoutGrid" class="loadout-grid"></div>
+              <div id="ownedSkillList" class="owned-skill-list"></div><div class="mastery-heading"><b>FORJA DE HABILIDADES</b><span>◆ <strong id="fragmentBalance">0</strong> FRAGMENTOS</span></div><div id="masteryList" class="mastery-list"></div>
+            </div>
+        </div>
+        <div class="section-footnote">Las habilidades que todavía no hayas desbloqueado aparecen en la tienda.</div>
+      </div>
+    </section>
+    <section class="section-page" id="shopPage" aria-labelledby="shopPageTitle">
+      <header class="section-header">
+        <button class="section-back" type="button" data-page="homeView">← VOLVER</button>
+        <div class="section-brand"><span>◈</span><div><small>DEMON-SNIKE / MERCADO</small><b>ARTEFACTOS DE COMBATE</b></div></div>
+        <div class="section-wallet">TUS MONEDAS <b>◈ <span id="shopBalance">0</span></b></div>
+      </header>
+      <div class="section-content shop-content">
+        <div class="section-intro"><div class="home-kicker"><i></i> FORJA TU PODER</div><h2 id="shopPageTitle">LA TIENDA</h2><p>Desbloquea nuevas habilidades, amplía tus posibilidades y prepara una combinación única para la arena.</p></div>
+        <div class="shop-banner"><span>✦</span><div><b>CATÁLOGO DE HABILIDADES</b><small>Explora por rango, compara estadísticas y desbloquea tu próxima pieza de arsenal.</small></div><strong>20 <small>ARTÍCULOS</small></strong></div>
+        <div class="shop-toolbar" role="search">
+          <label class="shop-search"><span aria-hidden="true">⌕</span><input id="shopSearch" type="search" placeholder="Buscar habilidad..." aria-label="Buscar habilidad"></label>
+          <label class="shop-filter"><span>RANGO</span><select id="shopTierFilter" aria-label="Filtrar por rango"><option value="all">Todos</option><option value="INICIAL">Inicial</option><option value="COMÚN">Común</option><option value="RARA">Rara</option><option value="ÉPICA">Épica</option><option value="LEGENDARIA">Legendaria</option><option value="MÍTICA">Mítica</option></select></label>
+          <span id="shopResultCount" class="shop-result-count"></span>
+        </div>
+        <div id="shopList" class="shop-list section-shop-list"></div>
+      </div>
+    </section>
+    <section class="section-page" id="skinsPage" aria-labelledby="skinsPageTitle">
+      <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>✦</span><div><small>DEMON-SNIKE / APARIENCIA</small><b>BESTIARIO DEMONÍACO</b></div></div><div class="section-wallet">MONEDAS <b>◈ <span id="skinBalance">0</span></b></div></header>
+      <div class="section-content"><div class="section-intro"><div class="home-kicker"><i></i> ELIGE TU ESPECIE</div><h2 id="skinsPageTitle">ELIGE TU CRIATURA</h2><p>Desbloquea apariencias con monedas. Las pieles son cosméticas y no alteran el equilibrio del combate.</p></div><div id="skinGrid" class="skin-grid"></div><div id="skinPreviewModal" class="skin-preview-modal" hidden><div class="skin-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="skinPreviewTitle"><button type="button" class="skin-preview-close" data-close-skin-preview aria-label="Cerrar vista previa">×</button><div class="home-kicker"><i></i> VISTA PREVIA · SIN COSTO</div><div id="skinPreviewStage" class="skin-preview-stage"></div><h3 id="skinPreviewTitle">Piel</h3><p id="skinPreviewDescription">Así se verá tu criatura durante la partida.</p><div class="skin-preview-actions"><button type="button" data-close-skin-preview>VOLVER</button><button type="button" id="skinPreviewAction">DESBLOQUEAR</button></div></div></div></div>
+    </section>
+  </div>
+
+    <section class="section-page" id="heroPage" aria-labelledby="heroPageTitle">
+      <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>♙</span><div><small>DEMON-SNIKE / HÉROE</small><b>IDENTIDAD DEL COMBATIENTE</b></div></div><div class="section-wallet">TU ARENA <b>HÉROE</b></div></header>
+      <div class="section-content">
+        <div class="section-intro"><div class="home-kicker"><i></i> TU LEYENDA COMIENZA AQUÍ</div><h2 id="heroPageTitle">TU HÉROE</h2><p>Consulta y prepara la criatura con la que entrarás en la arena. La apariencia y el arsenal se administran en sus propias secciones.</p></div>
+        <div class="hero-hub-grid">
+          <article class="section-panel hero-hub-card"><span class="hero-hub-icon">☠</span><b>CRIATURA EQUIPADA</b><p>Elige la especie y apariencia que representará tu estilo de combate.</p><button type="button" data-page="skinsPage">ABRIR COLECCIÓN ↗</button></article>
+          <article class="section-panel hero-hub-card"><span class="hero-hub-icon">ϟ</span><b>ESTILO DE COMBATE</b><p>Organiza tus habilidades activas y prepara combinaciones para la partida.</p><button type="button" data-page="skillsPage">CONFIGURAR ARSENAL ↗</button></article>
+          <article class="section-panel hero-hub-card"><span class="hero-hub-icon">♛</span><b>TRAYECTORIA</b><p>Revisa récords, logros, monedas y el progreso acumulado de tu cuenta.</p><button type="button" data-page="profilePage">VER MI PROGRESO ↗</button></article>
+        </div>
+      </div>
+    </section>
+    <section class="section-page" id="survivalPage" aria-labelledby="survivalPageTitle">
+      <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>⚔</span><div><small>DEMON-SNIKE / MODO DE JUEGO</small><b>SUPERVIVENCIA</b></div></div><div class="section-wallet">MODO <b>ACTIVO</b></div></header>
+      <div class="section-content">
+        <div class="section-intro"><div class="home-kicker"><i></i> RESISTE TODO LO QUE PUEDAS</div><h2 id="survivalPageTitle">SUPERVIVENCIA</h2><p>Enfréntate a hordas crecientes, consigue monedas, evoluciona tus habilidades y supera tu propio récord. Tu progreso se guarda durante la partida.</p></div>
+        <div class="section-panel mode-detail-panel"><div class="mode-detail-symbol">⚔</div><div><b>HORDA INFINITA</b><p>Sobrevive, recoge recompensas y decide cuándo guardar tu avance. Puedes continuar una partida guardada desde la pantalla principal.</p><button type="button" id="startSurvivalMode" class="home-play-button"><span>▶ COMENZAR SUPERVIVENCIA</span><small>ENTRAR A LA ARENA</small></button></div></div>
+      </div>
+    </section>
+    <section class="section-page" id="wavesPage" aria-labelledby="wavesPageTitle">
+      <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>∞</span><div><small>DEMON-SNIKE / MODO DE JUEGO</small><b>OLEADAS INFINITAS</b></div></div><div class="section-wallet">MODO <b>PREPARACIÓN</b></div></header>
+      <div class="section-content">
+        <div class="section-intro"><div class="home-kicker"><i></i> UNA HORDA TRAS OTRA</div><h2 id="wavesPageTitle">OLEADAS INFINITAS</h2><p>Una modalidad independiente para medir cuánto tiempo puedes resistir ante oleadas cada vez más exigentes.</p></div>
+        <div class="section-panel mode-detail-panel"><div class="mode-detail-symbol">∞</div><div><b>MODALIDAD EN PREPARACIÓN</b><p>Esta sección ya tiene su propio espacio, pero el modo de oleadas infinitas todavía no está implementado en el motor de juego. No iniciaremos una partida de supervivencia con otro nombre ni alteraremos tus guardados.</p><button type="button" class="secondary" data-page="homeView">VOLVER AL MENÚ</button></div></div>
+      </div>
+    </section>
+    <section class="section-page" id="settingsPage" aria-labelledby="settingsPageTitle">
+      <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>⚙</span><div><small>DEMON-SNIKE / CONFIGURACIÓN</small><b>AJUSTES DEL JUEGO</b></div></div><div class="section-wallet">PREFERENCIAS <b>LOCAL</b></div></header>
+      <div class="section-content"><div class="section-intro"><div class="home-kicker"><i></i> PERSONALIZA TU EXPERIENCIA</div><h2 id="settingsPageTitle">AJUSTES</h2><p>Configura rendimiento, pantalla, audio y accesibilidad. Tus preferencias se conservan en este dispositivo.</p></div>
         <section class="settings-panel" id="settingsPanel" aria-labelledby="settingsTitle">
           <div class="settings-head">
             <div class="settings-head-copy"><b id="settingsTitle">AJUSTES DEL JUEGO</b><small>RENDIMIENTO · PANTALLA · AUDIO · ACCESIBILIDAD</small></div>
@@ -261,50 +335,9 @@
             </div>
           </details>
         </section>
-        <div class="section-footnote">Guardado local activo · Tus monedas, habilidades y progreso de campaña se conservan en este dispositivo.</div>
+        <div class="section-footnote">Los ajustes afectan la experiencia de este dispositivo y no modifican tus monedas ni tu progreso.</div>
       </div>
     </section>
-    <section class="section-page" id="skillsPage" aria-labelledby="skillsPageTitle">
-      <header class="section-header">
-        <button class="section-back" type="button" data-page="homeView">← VOLVER</button>
-        <div class="section-brand"><span>☠</span><div><small>DEMON-SNIKE / ARSENAL</small><b>GESTIÓN DE HABILIDADES</b></div></div>
-        <div class="section-wallet">ARSENAL <b id="equippedCount">04/04</b></div>
-      </header>
-      <div class="section-content">
-        <div class="section-intro"><div class="home-kicker"><i></i> CONFIGURA TU ESTILO DE COMBATE</div><h2 id="skillsPageTitle">TU ARSENAL</h2><p>Asigna una habilidad a cada espacio. Combina tus poderes para desbloquear diferentes combos durante la partida.</p></div>
-        <div class="section-panel skill-panel">
-          <div class="section-panel-heading"><div><b>ESPACIOS ACTIVOS</b><small>Arrastra tus habilidades para construir tu estilo</small></div><span class="section-tag">LOADOUT 04</span></div>
-          <div class="home-disclosure-body">
-              <p class="armory-note">Arrastra una habilidad desbloqueada a cualquier espacio. Puedes moverla, sustituirla o devolverla al inventario.</p>
-              <div id="loadoutGrid" class="loadout-grid"></div>
-              <div id="ownedSkillList" class="owned-skill-list"></div><div class="mastery-heading"><b>FORJA DE HABILIDADES</b><span>◆ <strong id="fragmentBalance">0</strong> FRAGMENTOS</span></div><div id="masteryList" class="mastery-list"></div>
-            </div>
-        </div>
-        <div class="section-footnote">Las habilidades que todavía no hayas desbloqueado aparecen en la tienda.</div>
-      </div>
-    </section>
-    <section class="section-page" id="shopPage" aria-labelledby="shopPageTitle">
-      <header class="section-header">
-        <button class="section-back" type="button" data-page="homeView">← VOLVER</button>
-        <div class="section-brand"><span>◈</span><div><small>DEMON-SNIKE / MERCADO</small><b>ARTEFACTOS DE COMBATE</b></div></div>
-        <div class="section-wallet">TUS MONEDAS <b>◈ <span id="shopBalance">0</span></b></div>
-      </header>
-      <div class="section-content shop-content">
-        <div class="section-intro"><div class="home-kicker"><i></i> FORJA TU PODER</div><h2 id="shopPageTitle">LA TIENDA</h2><p>Desbloquea nuevas habilidades, amplía tus posibilidades y prepara una combinación única para la arena.</p></div>
-        <div class="shop-banner"><span>✦</span><div><b>CATÁLOGO DE HABILIDADES</b><small>Explora por rango, compara estadísticas y desbloquea tu próxima pieza de arsenal.</small></div><strong>20 <small>ARTÍCULOS</small></strong></div>
-        <div class="shop-toolbar" role="search">
-          <label class="shop-search"><span aria-hidden="true">⌕</span><input id="shopSearch" type="search" placeholder="Buscar habilidad..." aria-label="Buscar habilidad"></label>
-          <label class="shop-filter"><span>RANGO</span><select id="shopTierFilter" aria-label="Filtrar por rango"><option value="all">Todos</option><option value="INICIAL">Inicial</option><option value="COMÚN">Común</option><option value="RARA">Rara</option><option value="ÉPICA">Épica</option><option value="LEGENDARIA">Legendaria</option><option value="MÍTICA">Mítica</option></select></label>
-          <span id="shopResultCount" class="shop-result-count"></span>
-        </div>
-        <div id="shopList" class="shop-list section-shop-list"></div>
-      </div>
-    </section>
-    <section class="section-page" id="skinsPage" aria-labelledby="skinsPageTitle">
-      <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>✦</span><div><small>DEMON-SNIKE / APARIENCIA</small><b>BESTIARIO DEMONÍACO</b></div></div><div class="section-wallet">MONEDAS <b>◈ <span id="skinBalance">0</span></b></div></header>
-      <div class="section-content"><div class="section-intro"><div class="home-kicker"><i></i> ELIGE TU ESPECIE</div><h2 id="skinsPageTitle">ELIGE TU CRIATURA</h2><p>Desbloquea apariencias con monedas. Las pieles son cosméticas y no alteran el equilibrio del combate.</p></div><div id="skinGrid" class="skin-grid"></div><div id="skinPreviewModal" class="skin-preview-modal" hidden><div class="skin-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="skinPreviewTitle"><button type="button" class="skin-preview-close" data-close-skin-preview aria-label="Cerrar vista previa">×</button><div class="home-kicker"><i></i> VISTA PREVIA · SIN COSTO</div><div id="skinPreviewStage" class="skin-preview-stage"></div><h3 id="skinPreviewTitle">Piel</h3><p id="skinPreviewDescription">Así se verá tu criatura durante la partida.</p><div class="skin-preview-actions"><button type="button" data-close-skin-preview>VOLVER</button><button type="button" id="skinPreviewAction">DESBLOQUEAR</button></div></div></div></div>
-    </section>
-  </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./auth.js"></script>
   <script src="./cloud-sync.js"></script>
@@ -314,9 +347,6 @@
       if (!event.target.matches('.settings-accordion') || !event.target.open) return;
       document.querySelectorAll('.settings-accordion[open]').forEach(item => { if (item !== event.target) item.open = false; });
     }, true);
-    document.getElementById('goSurvivalShortcut')?.addEventListener('click', () => document.getElementById('go')?.click());
-    document.getElementById('goWavesShortcut')?.addEventListener('click', () => document.getElementById('go')?.click());
-    document.querySelector('[data-open-settings]')?.addEventListener('click', () => requestAnimationFrame(() => document.getElementById('settingsPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
   </script>
   <script src="./game.js"></script>
 
