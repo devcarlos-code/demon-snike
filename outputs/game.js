@@ -1595,16 +1595,16 @@ function renderCampaign(){
     // ── Pantalla de carga "Sistema" (se muestra antes de entrar a la arena) ──
     function runLoader(){
       const el=$('loader');if(!el||el.dataset.ready==='1')return;el.dataset.ready='1';
-      const fill=$('loaderBarFill'),pct=$('loaderPct'),statusEl=$('loaderStatus'),logEl=$('loaderLog');
+      const fill=$('loaderBarFill'),pct=$('loaderPct'),statusEl=$('loaderStatus'),logEl=$('loaderLog'),arc=$('loaderArc'),arcGlow=$('loaderArcGlow'),progress=$('loaderProgress'),circ=2*Math.PI*120;
       const steps=[['ENLAZANDO NÚCLEO DEMONÍACO',true],['CALIBRANDO SENSORES DE LA ARENA'],['DESPERTANDO INSTINTOS DE CAZA'],['INVOCANDO HORDAS Y GUARDIANES',true],['SINCRONIZANDO BESTIARIO Y HABILIDADES'],['ACCESO CONCEDIDO',true]];
       const dur=RM?1100:2500,t0=performance.now();let done=false,logged=-1;
       function finish(){
-        if(done)return;done=true;fill.style.width='100%';pct.textContent='100%';statusEl.textContent='ACCESO CONCEDIDO';
+        if(done)return;done=true;fill.style.width='100%';pct.textContent='100';statusEl.textContent='ACCESO CONCEDIDO';if(arc)arc.style.strokeDashoffset='0';if(arcGlow)arcGlow.style.strokeDashoffset='0';if(progress)progress.setAttribute('aria-valuenow','100');
         setTimeout(()=>{el.classList.add('done');setTimeout(()=>el.remove(),700)},RM?140:360);
       }
       function tick(now){
         const k=Math.min(1,(now-t0)/dur),p=Math.round(k*100);
-        fill.style.width=p+'%';pct.textContent=p+'%';
+        fill.style.width=p+'%';pct.textContent=String(p);if(arc)arc.style.strokeDashoffset=String(circ*(1-p/100));if(arcGlow)arcGlow.style.strokeDashoffset=String(circ*(1-p/100));if(progress)progress.setAttribute('aria-valuenow',String(p));
         const idx=Math.min(steps.length-1,Math.floor(k*steps.length));
         if(idx!==logged){logged=idx;const step=steps[idx]||steps[0];statusEl.textContent=step[0]+'…';const row=document.createElement('span');row.innerHTML='&gt; '+step[0]+(step[1]?' <b>[OK]</b>':'');logEl.appendChild(row);while(logEl.children.length>4)logEl.removeChild(logEl.firstChild)}
         if(k<1)requestAnimationFrame(tick);else finish();
