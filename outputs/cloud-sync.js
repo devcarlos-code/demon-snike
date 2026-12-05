@@ -344,7 +344,12 @@
     }
   }
 
-  if (inspectButton) inspectButton.addEventListener('click', () => run(inspect));
+  if (inspectButton) inspectButton.addEventListener('click', () => {
+    autoSyncReady = false;
+    autoSyncDirty = false;
+    clearAutoSyncTimer();
+    run(inspect);
+  });
   if (uploadButton) uploadButton.addEventListener('click', () => run(upload));
   if (restoreButton) restoreButton.addEventListener('click', () => run(restore));
 
