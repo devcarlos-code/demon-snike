@@ -1,4 +1,4 @@
-const CACHE = 'arena-serpientes-v163';
+const CACHE = 'arena-serpientes-v164';
 const FILES = ['./', './index.html', './styles.css', './game.js', './auth.js', './cloud-sync.js', './manifest.webmanifest', './icon.svg', './assets/demon-snike-arena-bg.svg', './assets/demon-snike-home-bg.svg', './assets/demon-snike-arena-bg.webp', './assets/snike.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('arena-serpientes-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
