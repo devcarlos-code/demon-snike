@@ -2368,3 +2368,71 @@ body.reduce-motion #title.home-page::after,body.reduce-motion .home-mark::after,
  #title.home-page .settings-section-head>small{width:100%;margin-left:40px}
  #title.home-page .home-shortcuts button{min-height:82px}
 }
+
+
+/* Corrección de flujo vertical de la portada: evita que los accesos rápidos
+   se superpongan con las tarjetas de modo o con las secciones inferiores. */
+#title.home-page .home-view {
+  min-height: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+#title.home-page .home-view .home-layout {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 0;
+  align-items: start;
+  padding-top: clamp(28px, 4vw, 58px);
+  padding-bottom: 22px;
+}
+#title.home-page .home-hero {
+  min-width: 0;
+  gap: clamp(12px, 1.8vw, 20px);
+}
+#title.home-page .home-mode-grid,
+#title.home-page .home-drawers {
+  width: 100%;
+  max-width: 100%;
+}
+#title.home-page .home-shortcuts {
+  flex: 0 0 auto;
+  margin-top: 18px;
+  margin-bottom: 34px;
+  clear: both;
+}
+#title.home-page .home-showcase {
+  align-self: start;
+}
+@media (max-width: 900px) {
+  #title.home-page .home-view .home-layout {
+    padding-top: 28px;
+    padding-bottom: 8px;
+  }
+  #title.home-page .home-shortcuts {
+    margin-top: 16px;
+    margin-bottom: 26px;
+  }
+}
+@media (max-width: 600px) {
+  #title.home-page .home-view .home-layout {
+    width: min(100%, 94vw);
+    gap: 18px;
+  }
+  #title.home-page .home-mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #title.home-page .home-mode-card:last-child {
+    grid-column: 1 / -1;
+  }
+  #title.home-page .home-drawers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #title.home-page .home-showcase {
+    min-height: 0;
+  }
+  #title.home-page .home-shortcuts {
+    width: min(100%, 94vw);
+    margin-top: 14px;
+  }
+}
