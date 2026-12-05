@@ -2246,3 +2246,125 @@ body.reduce-motion #title.home-page::after,body.reduce-motion .home-mark::after,
 .cloud-sync-status[data-error=true]{color:#ff9b9b}
 .cloud-sync-detail{display:block;line-height:1.6}
 @media(max-width:600px){.cloud-sync-panel{padding:13px}.cloud-sync-actions{display:grid;grid-template-columns:1fr}.cloud-sync-actions button{width:100%}}
+
+
+/* ===== DEMON-SNIKE / REDISEÑO DE PORTADA Y AJUSTES ===== */
+#title.home-page{background:#020b18;color:#e8f5ff;overflow-y:auto;overflow-x:hidden;font-family:Arial,Helvetica,sans-serif;--em:#00dfff;--vi:#7654ff;--ink:#e7f5ff}
+#title.home-page:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(ellipse at 54% 32%,rgba(0,151,255,.22),transparent 43%),
+ radial-gradient(ellipse at 12% 72%,rgba(0,221,255,.12),transparent 34%),
+ radial-gradient(ellipse at 92% 55%,rgba(102,48,255,.18),transparent 35%),
+ linear-gradient(180deg,rgba(2,10,22,.35),rgba(2,8,20,.9)),
+ repeating-linear-gradient(0deg,rgba(27,151,222,.035) 0 1px,transparent 1px 4px)}
+#title.home-page .home-view,#title.home-page .section-page{position:relative;z-index:1;min-height:100%;background:transparent}
+#title.home-page .home-header{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:14px clamp(18px,4vw,58px);background:linear-gradient(180deg,rgba(3,15,29,.97),rgba(3,15,29,.86));border-bottom:1px solid rgba(0,213,255,.45);box-shadow:0 8px 30px #0008;backdrop-filter:blur(18px)}
+#title.home-page .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-width:max-content}
+#title.home-page .home-mark{display:grid;place-items:center;width:52px;height:52px;margin:0;border:1px solid #00dfff;border-radius:14px;color:#00eaff;font-size:27px;text-shadow:0 0 16px #00dfff;box-shadow:inset 0 0 18px #00cfff22,0 0 18px #00cfff22}
+#title.home-page .brand-copy{display:grid;gap:3px}
+#title.home-page .brand-copy small{font:700 11px Arial,sans-serif;letter-spacing:.2em;color:#00eaff}
+#title.home-page .brand-copy b{font:700 18px Arial,sans-serif;letter-spacing:.02em;color:#f0f7ff}
+#title.home-page .top-nav{display:flex;justify-content:flex-end;align-items:center;gap:clamp(4px,1.2vw,18px)}
+#title.home-page .top-nav button{background:transparent;border:1px solid transparent;color:#d5e7fa;border-radius:10px;padding:12px clamp(8px,1.1vw,18px);font:700 clamp(10px,.95vw,14px) Arial,sans-serif;letter-spacing:.04em;white-space:nowrap;box-shadow:none}
+#title.home-page .top-nav button:hover,#title.home-page .top-nav button.is-active{border-color:#00cfff;background:linear-gradient(135deg,#06395a,#071b32);color:#fff;box-shadow:0 0 18px #00cfff33}
+#title.home-page .home-topline{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin:0;color:#78a8c9;font:700 10px Arial,sans-serif;letter-spacing:.2em}
+#title.home-page .home-topline button{padding:6px 12px;font-size:10px}
+#title.home-page .home-layout{width:min(1440px,94vw);min-height:590px;margin:0 auto;padding:clamp(44px,6vw,92px) 0 42px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:clamp(28px,5vw,76px);align-items:center}
+#title.home-page .home-hero{max-width:760px}
+#title.home-page .home-kicker{display:flex;align-items:center;gap:12px;color:#39dfff;font:700 12px Arial,sans-serif;letter-spacing:.3em}
+#title.home-page .home-kicker i{display:block;width:28px;height:2px;background:#00dcff;box-shadow:0 0 12px #00dcff}
+#title.home-page #home-title{margin:22px 0 18px;color:#f2f7ff;font:900 clamp(46px,6.5vw,92px)/.94 Georgia,serif;letter-spacing:-.045em;text-shadow:0 8px 32px #000b}
+#title.home-page #home-title span{color:#51ddff;text-shadow:0 0 26px #00bfff55}
+#title.home-page .home-hero>.sub{max-width:600px;color:#d0e5f5;font:400 clamp(15px,1.45vw,21px)/1.55 Arial,sans-serif}
+#title.home-page .home-hero>.sub strong{color:#fff}
+#title.home-page .home-primary-actions{display:flex;gap:12px;align-items:center;margin:28px 0 18px;flex-wrap:wrap}
+#title.home-page .home-play-button,#title.home-page .home-continue{min-width:min(100%,340px);min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #44eaff;border-radius:16px;background:linear-gradient(115deg,#007da8,#075078 55%,#111e50);color:white;box-shadow:0 0 0 1px #00cfff55,0 0 28px #00bfff55,inset 0 1px #ffffff55;transform:skewX(-3deg);font:800 clamp(18px,2vw,25px) Arial,sans-serif;letter-spacing:.05em}
+#title.home-page .home-play-button span,#title.home-page .home-continue span{font:800 clamp(18px,2vw,25px) Arial,sans-serif}
+#title.home-page .home-play-button small,#title.home-page .home-continue small{font:700 9px Arial,sans-serif;letter-spacing:.22em;color:#a9eaff}
+#title.home-page .home-mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:690px}
+#title.home-page .home-mode-card{min-height:118px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid #20c9ee;border-radius:16px;background:linear-gradient(145deg,#0b2945dd,#07162cdd);color:#eaf8ff;box-shadow:inset 0 1px #ffffff14,0 12px 28px #0005}
+#title.home-page .home-mode-card:hover{transform:translateY(-3px);border-color:#8beeff;box-shadow:0 0 22px #00dfff44}
+#title.home-page .mode-icon{font-size:28px;color:#6fe7ff;text-shadow:0 0 15px #00dfff}
+#title.home-page .home-mode-card b{font:800 14px Arial,sans-serif;letter-spacing:.06em}
+#title.home-page .home-mode-card small{font:12px Arial,sans-serif;color:#9fc7e6}
+#title.home-page .home-drawers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;max-width:690px}
+#title.home-page .home-disclosure{border:1px solid #1b5574;border-radius:12px;background:#061326d9;overflow:hidden}
+#title.home-page .home-disclosure summary{padding:12px 14px;color:#eaf7ff}
+#title.home-page .home-disclosure .disclosure-copy b{font:700 10px Arial,sans-serif;letter-spacing:.08em}
+#title.home-page .home-disclosure .disclosure-copy small{color:#7ea8c7;font:11px Arial,sans-serif}
+#title.home-page .home-disclosure-body{padding:12px;border-top:1px solid #17445f}
+#title.home-page .home-showcase{position:relative;min-height:460px;padding:20px;border:1px solid #24d8ff;border-radius:22px;background:linear-gradient(155deg,#061c32d9,#030c1cF2 75%);box-shadow:0 0 0 1px #00cfff22,0 18px 60px #0009,0 0 40px #007bb733;overflow:hidden}
+#title.home-page .home-showcase:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,#008fc933,transparent 58%),linear-gradient(130deg,transparent 40%,#7044ff14);pointer-events:none}
+#title.home-page .showcase-top,#title.home-page .showcase-caption,#title.home-page .showcase-stats,#title.home-page .showcase-bottom{position:relative;z-index:2}
+#title.home-page .showcase-top{display:flex;justify-content:space-between;gap:10px;color:#85c8e7;font:700 10px Arial,sans-serif;letter-spacing:.12em}
+#title.home-page .showcase-live{color:#4ceaff}
+#title.home-page .showcase-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#28f0ff;box-shadow:0 0 10px #28f0ff;margin-right:7px}
+#title.home-page .showcase-art{position:relative;height:245px;margin:8px -6px 4px;overflow:hidden;background:radial-gradient(ellipse at 50% 90%,#06bce944,transparent 55%),linear-gradient(180deg,transparent,#07182c99)}
+#title.home-page .showcase-art:before{content:"";position:absolute;left:-10%;right:-10%;bottom:-58%;height:90%;border-radius:50%;border:2px solid #00dfff88;box-shadow:0 0 0 22px #00cfff13,0 0 0 48px #00cfff0b,0 0 65px #00bfff55;transform:perspective(260px) rotateX(58deg)}
+#title.home-page .showcase-art:after{content:"";position:absolute;left:50%;top:14%;width:65%;height:60%;transform:translateX(-50%);background:radial-gradient(ellipse,#00bfff20,transparent 66%);filter:blur(10px)}
+#title.home-page .arena-ring{position:absolute;left:50%;top:56%;border:1px solid #18cfff88;border-radius:50%;transform:translate(-50%,-50%) rotateX(62deg);box-shadow:0 0 20px #00cfff44}
+#title.home-page .ring-a{width:72%;height:62%}
+#title.home-page .ring-b{width:48%;height:42%;border-color:#895cffaa}
+#title.home-page .arena-rune{position:absolute;z-index:1;left:50%;top:45%;width:78px;height:78px;transform:translate(-50%,-50%) rotate(45deg);border:2px solid #32dfff;border-radius:50% 50% 8px 50%;box-shadow:0 0 25px #00dfff88,inset 0 0 20px #00dfff44}
+#title.home-page .arena-serpent{position:absolute;z-index:2;left:50%;top:15%;transform:translateX(-50%);font:900 110px Georgia,serif;color:#38cfff;text-shadow:0 0 20px #00bfff,0 0 55px #008dff;opacity:.8}
+#title.home-page .arena-flame{position:absolute;bottom:12%;width:13px;height:40px;border-radius:60% 60% 45% 45%;background:linear-gradient(#b8fbff,#00bfff 65%,transparent);filter:drop-shadow(0 0 14px #00dfff)}
+#title.home-page .flame-a{left:16%}.flame-b{right:16%}
+#title.home-page .showcase-caption span{font:700 10px Arial,sans-serif;letter-spacing:.22em;color:#47dfff}
+#title.home-page .showcase-caption b{display:block;margin-top:7px;font:800 26px Arial,sans-serif;color:#f4faff}
+#title.home-page .showcase-caption p{margin:7px 0 15px;color:#9bbdd7;font:13px/1.5 Arial,sans-serif}
+#title.home-page .showcase-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #1a5874;border-bottom:1px solid #1a5874}
+#title.home-page .showcase-stats div{padding:12px 5px;text-align:center;border-right:1px solid #1a5874}
+#title.home-page .showcase-stats div:last-child{border:0}
+#title.home-page .showcase-stats b{display:block;color:#61e7ff;font:800 24px Arial,sans-serif}
+#title.home-page .showcase-stats span{color:#8eb3ce;font:700 9px Arial,sans-serif;letter-spacing:.1em}
+#title.home-page .showcase-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:15px;color:#7faac7;font:700 9px Arial,sans-serif;letter-spacing:.1em}
+#title.home-page .showcase-bottom b{color:#dffaff;font-size:11px}
+#title.home-page .showcase-bottom i{color:#45e4ff;font-style:normal}
+#title.home-page .home-shortcuts{position:relative;z-index:2;width:min(1440px,94vw);margin:0 auto 38px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#title.home-page .home-shortcuts button{position:relative;display:grid;grid-template-columns:56px 1fr 22px;grid-template-rows:auto auto;align-items:center;gap:4px 14px;min-height:94px;padding:16px 20px;border:1px solid #17c7ee;border-radius:16px;background:linear-gradient(110deg,#092641ed,#061327f2);color:#e9f8ff;text-align:left}
+#title.home-page .home-shortcuts button>span{grid-row:1/3;color:#5be7ff;font:40px Arial,sans-serif;text-align:center;text-shadow:0 0 16px #00cfff}
+#title.home-page .home-shortcuts button>b{font:800 17px Arial,sans-serif}
+#title.home-page .home-shortcuts button>small{color:#9abbd5;font:13px Arial,sans-serif}
+#title.home-page .home-shortcuts button>i{grid-column:3;grid-row:1/3;font:32px Arial,sans-serif;color:#6ddfff}
+#title.home-page .settings-panel{background:linear-gradient(145deg,#07182c,#040d1c);border:1px solid #1b9fca;border-radius:16px;padding:18px}
+#title.home-page .settings-panel>.settings-head{margin-bottom:16px}
+#title.home-page .settings-head-copy b{font:800 14px Arial,sans-serif;letter-spacing:.08em;color:#e6f5ff}
+#title.home-page .settings-head-copy small{font:10px Arial,sans-serif;letter-spacing:.1em;color:#719bb9}
+#title.home-page .settings-reset{border:1px solid #1b9fc9;border-radius:9px;background:#09213a;color:#bcefff;padding:10px 16px;font:700 10px Arial,sans-serif}
+#title.home-page .settings-section.settings-accordion{display:block;margin:10px 0;border:1px solid #173d5a;border-radius:12px;background:#061326;overflow:hidden}
+#title.home-page .settings-section.settings-accordion[open]{border-color:#168db5;box-shadow:inset 0 0 24px #00bfff0b}
+#title.home-page .settings-section-head{display:flex;align-items:center;gap:10px;padding:15px 16px;cursor:pointer;list-style:none;color:#dff7ff}
+#title.home-page .settings-section-head::-webkit-details-marker{display:none}
+#title.home-page .settings-section-head:after{content:"+";margin-left:auto;color:#53ddff;font:24px Arial,sans-serif}
+#title.home-page .settings-accordion[open]>.settings-section-head:after{content:"−"}
+#title.home-page .settings-section-head>span{display:grid;place-items:center;width:30px;height:30px;border:1px solid #1b8db6;border-radius:8px;color:#48dcff;background:#06243c;font-size:16px}
+#title.home-page .settings-section-head>b{font:800 12px Arial,sans-serif;letter-spacing:.1em}
+#title.home-page .settings-section-head>small{margin-left:6px;color:#729bb8;font:11px Arial,sans-serif}
+#title.home-page .settings-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 16px;border-top:1px solid #122f49}
+#title.home-page .settings-copy b{font:700 13px Arial,sans-serif;color:#e4f3ff}
+#title.home-page .settings-copy small{font:11px/1.4 Arial,sans-serif;color:#7598b5}
+#title.home-page .settings-switch,.settings-seg button,.settings-range input{font-family:Arial,sans-serif}
+#title.home-page .settings-switch{min-width:118px}
+#title.home-page .settings-range{width:min(260px,42%)}
+#title.home-page .settings-accordion:not([open])>.settings-row{display:none}
+@media(max-width:900px){
+ #title.home-page .home-header{grid-template-columns:1fr auto;gap:10px;padding:12px 18px}
+ #title.home-page .top-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;overflow-x:auto;padding-bottom:3px}
+ #title.home-page .home-topline{grid-column:1/-1}
+ #title.home-page .home-layout{grid-template-columns:1fr;gap:24px;padding-top:42px}
+ #title.home-page .home-showcase{min-height:390px}
+ #title.home-page .showcase-art{height:190px}
+ #title.home-page .home-shortcuts{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:560px){
+ #title.home-page .home-layout{width:92vw;padding-top:30px}
+ #title.home-page #home-title{font-size:clamp(43px,12vw,68px)}
+ #title.home-page .home-mode-grid{grid-template-columns:1fr 1fr}
+ #title.home-page .home-mode-card:last-child{grid-column:1/-1}
+ #title.home-page .home-drawers{grid-template-columns:1fr}
+ #title.home-page .settings-row{align-items:flex-start;flex-direction:column}
+ #title.home-page .settings-row>*{width:100%}
+ #title.home-page .settings-switch{align-self:flex-end;width:auto}
+ #title.home-page .settings-section-head{flex-wrap:wrap}
+ #title.home-page .settings-section-head>small{width:100%;margin-left:40px}
+ #title.home-page .home-shortcuts button{min-height:82px}
+}
