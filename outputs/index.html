@@ -13,6 +13,10 @@
   <link rel="apple-touch-icon" href="./icon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <style>
+    /* La portada solo debe mostrarse mientras el motor está en el menú. */
+    body:not([data-s="title"]) #title.home-page { display: none !important; }
+  </style>
 </head>
 
 <body data-s="title">
