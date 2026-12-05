@@ -301,6 +301,7 @@
     const storage = lastRemotePayload.storage;
     validateStorage(storage);
     const before = createAndVerifyLocalBackup();
+    autoSyncPaused = true;
 
     try {
       LOCAL_KEYS.forEach(key => {
@@ -320,11 +321,11 @@
           if (value !== null && value !== undefined) localStorage.setItem(key, value);
         } catch (_) {}
       });
+      autoSyncPaused = false;
       throw new Error('La restauración falló y se recuperaron los datos anteriores del dispositivo. ' + (error.message || ''));
     }
 
     try { localStorage.setItem(SYNC_OWNER_KEY, currentUserId); } catch (_) {}
-    autoSyncPaused = true;
     say(isAutomatic ? 'Copia de nube restaurada automáticamente. Recargando…' : 'Copia restaurada y verificada. Recargando el juego…', false);
     setDetail('El respaldo previo quedó guardado en este dispositivo.');
     window.setTimeout(() => window.location.reload(), 500);
