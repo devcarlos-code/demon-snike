@@ -2588,3 +2588,9 @@ body.reduce-motion #title.home-page::after,body.reduce-motion .home-mark::after,
 #title > .section-page:not(.is-active){display:none!important;visibility:hidden!important;pointer-events:none!important;}
 #title > .home-view.is-active,
 #title > .section-page.is-active{display:flex!important;visibility:visible!important;pointer-events:auto!important;}
+
+/* Fondo fijo de la arena: imagen oficial del menú, sin escenario animado */
+#title.home-page{
+ background:linear-gradient(180deg,rgba(2,10,24,.36),rgba(2,8,20,.50)),url('./assets/demon-snike-arena-bg.webp') center center / cover no-repeat fixed!important;
+}
+#title.home-page::before{opacity:.07!important;background-size:64px 64px!important;mask-image:none!important}
