@@ -2665,3 +2665,51 @@ body.reduce-motion #title.home-page::after,body.reduce-motion .home-mark::after,
 @media(prefers-reduced-motion:reduce){
   #title.home-page *,#title.home-page *::before,#title.home-page *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* ===== Restauración fiel de las animaciones del menú de referencia ===== */
+#title.home-page{background:linear-gradient(90deg,rgba(2,5,14,.70),rgba(2,5,14,.30) 56%,rgba(2,5,14,.46)),radial-gradient(ellipse at 55% 45%,transparent 35%,rgba(2,5,14,.78)),url("./assets/demon-snike-home-bg.svg") center center/cover no-repeat!important;background-attachment:scroll!important}
+#homeParticlesCanvas{position:fixed!important;inset:0!important;width:100vw;height:100vh;z-index:1!important;pointer-events:none!important;display:block!important}
+#title>.home-view,#title>.section-page{position:relative;z-index:2}
+#title.home-page .home-play-button,#title.home-page .home-continue,#title.home-page .home-mode-card,#title.home-page .home-shortcuts button,#title.home-page .top-nav button{position:relative;overflow:hidden}
+#title.home-page .home-play-button{animation:ds-pulse 2.4s ease-in-out infinite!important;transition:box-shadow .2s,transform .2s!important}
+#title.home-page .home-play-button::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(200,252,255,.6),transparent);animation:ds-shine 3.4s ease-in-out infinite}
+#title.home-page .home-play-button span,#title.home-page .home-play-button small{position:relative;z-index:1}
+#title.home-page .home-play-button:hover{animation-duration:1s!important;transform:translateY(-2px)!important;box-shadow:0 0 46px rgba(80,230,255,.75),inset 0 0 24px rgba(120,230,255,.4)!important}
+#title.home-page .home-play-button:active{transform:translateY(1px) scale(.985)!important}
+#title.home-page .home-continue{animation:ds-pulse 3s ease-in-out infinite!important}
+#title.home-page .home-mode-card{transition:border-color .2s,box-shadow .2s,transform .2s!important}
+#title.home-page .home-mode-card:hover{transform:translateY(-5px)!important;border-color:#62eaff!important;box-shadow:0 0 25px rgba(55,216,255,.32)!important}
+#title.home-page .home-mode-card:active,#title.home-page .home-shortcuts button:active{transform:translateY(-1px) scale(.985)!important}
+#title.home-page .home-mode-card .mode-icon{display:inline-grid;place-items:center;min-height:34px;transform-origin:50% 80%}
+#title.home-page .campaign-mode:hover .mode-icon{animation:ds-wave 1.2s ease-in-out infinite}
+#title.home-page .survival-mode:hover .mode-icon{animation:ds-impact .7s ease-in-out infinite}
+#title.home-page .waves-mode:hover .mode-icon{animation:ds-float .8s ease-in-out infinite}
+#title.home-page .top-nav button::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:#37d8ff;box-shadow:0 0 8px #37d8ff;transform:scaleX(0);transform-origin:center;transition:transform .25s}
+#title.home-page .top-nav button:hover::after{transform:scaleX(1)}
+#title.home-page .top-nav button.is-active::after{transform:scaleX(.7)}
+#title.home-page .top-nav button:hover{transform:translateY(-1px)}
+#title.home-page .top-nav button:active{transform:scale(.97)}
+#title.home-page .home-shortcuts button{transition:box-shadow .2s,transform .2s!important}
+#title.home-page .home-shortcuts button>span:first-child{display:inline-block;transition:transform .4s,filter .4s}
+#title.home-page .home-shortcuts button:hover{transform:translateY(-3px)!important;box-shadow:0 0 25px rgba(55,216,255,.3)!important}
+#title.home-page .home-shortcuts button:hover>span:first-child{transform:scale(1.12);filter:drop-shadow(0 0 8px #5ff)}
+#title.home-page .showcase-live i{animation:ds-pulse-dot 1.3s ease-in-out infinite}
+#title.home-page .showcase-art{position:relative;overflow:hidden}
+#title.home-page .showcase-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(95,220,255,.08) 48%,transparent 70%);transform:translateX(-100%);animation:ds-art-sweep 8s ease-in-out infinite}
+#title.home-page .showcase-caption b{animation:ds-text-glow 3.2s ease-in-out infinite alternate}
+#title.home-page .home-ripple{position:absolute;z-index:0;width:10px;height:10px;margin:-5px;border-radius:50%;background:rgba(150,240,255,.62);pointer-events:none;transform:scale(1);animation:ds-ripple .6s ease-out forwards}
+#title.home-page .home-play-button>*:not(.home-ripple),#title.home-page .home-continue>*:not(.home-ripple),#title.home-page .home-mode-card>*:not(.home-ripple),#title.home-page .home-shortcuts button>*:not(.home-ripple),#title.home-page .top-nav button>*:not(.home-ripple){position:relative;z-index:1}
+@keyframes ds-pulse{50%{box-shadow:0 0 46px rgba(80,230,255,.62),inset 0 0 24px rgba(120,230,255,.35)}}
+@keyframes ds-shine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes ds-wave{50%{transform:rotate(-9deg) skewX(8deg)}}
+@keyframes ds-impact{50%{transform:rotate(14deg) scale(1.12)}}
+@keyframes ds-float{50%{transform:translateY(-5px) scale(1.12)}}
+@keyframes ds-ripple{to{transform:scale(40);opacity:0}}
+@keyframes ds-pulse-dot{50%{opacity:.35;transform:scale(.8)}}
+@keyframes ds-art-sweep{0%,65%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes ds-text-glow{from{text-shadow:0 0 4px rgba(55,216,255,.12)}to{text-shadow:0 0 18px rgba(55,216,255,.42)}}
+@media(max-width:650px){#homeParticlesCanvas{opacity:.78}#title.home-page .home-play-button::after{animation-duration:4.5s}#title.home-page .home-showcase .showcase-art{background-position:56% 58%!important}}
+@media(prefers-reduced-motion:reduce){#homeParticlesCanvas{display:none!important}#title.home-page *,#title.home-page *::before,#title.home-page *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body.reduce-motion #homeParticlesCanvas{display:none!important}
+body.reduce-motion #title.home-page *,body.reduce-motion #title.home-page *::before,body.reduce-motion #title.home-page *::after{animation:none!important;transition:none!important}
