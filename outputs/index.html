@@ -73,7 +73,7 @@
           <button type="button" data-page="profilePage">♙ HÉROE</button>
           <button type="button" data-page="skinsPage">▦ COLECCIÓN</button>
           <button type="button" data-page="shopPage">🛒 TIENDA</button>
-          <button type="button" data-page="profilePage">⚙ AJUSTES</button>
+          <button type="button" data-page="profilePage" data-open-settings>⚙ AJUSTES</button>
           <button type="button" data-page="profilePage" class="profile-nav" aria-label="Perfil">◎</button>
         </nav>
         <div class="home-topline"><span>SUPERVIVENCIA · ACCIÓN · EVOLUCIÓN</span><button type="button" id="installApp" class="secondary">↓ INSTALAR</button></div>
@@ -191,7 +191,7 @@
           </div>
           <div id="achvList" class="achv-list"></div>
         </section>
-        <section class="settings-panel" aria-labelledby="settingsTitle">
+        <section class="settings-panel" id="settingsPanel" aria-labelledby="settingsTitle">
           <div class="settings-head">
             <div class="settings-head-copy"><b id="settingsTitle">AJUSTES DEL JUEGO</b><small>RENDIMIENTO · PANTALLA · AUDIO · ACCESIBILIDAD</small></div>
             <button type="button" id="resetSettings" class="settings-reset">RESTABLECER</button>
@@ -317,6 +317,7 @@
     }, true);
     document.getElementById('goSurvivalShortcut')?.addEventListener('click', () => document.getElementById('go')?.click());
     document.getElementById('goWavesShortcut')?.addEventListener('click', () => document.getElementById('go')?.click());
+    document.querySelector('[data-open-settings]')?.addEventListener('click', () => requestAnimationFrame(() => document.getElementById('settingsPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
   </script>
   <script src="./game.js"></script>
 
