@@ -2594,3 +2594,74 @@ body.reduce-motion #title.home-page::after,body.reduce-motion .home-mark::after,
  background:linear-gradient(180deg,rgba(2,10,24,.36),rgba(2,8,20,.50)),url("./assets/snike.png") center center / cover no-repeat fixed!important;
 }
 #title.home-page::before{opacity:.07!important;background-size:64px 64px!important;mask-image:none!important}
+
+
+/* ===== Integración de la portada enviada: coliseo, tipografía y cristal ===== */
+#title.home-page{
+  font-family:"Barlow","Segoe UI",system-ui,sans-serif!important;
+  background:
+    linear-gradient(90deg,rgba(2,7,19,.76),rgba(2,7,19,.40) 54%,rgba(2,7,19,.48)),
+    linear-gradient(180deg,rgba(2,7,19,.24),rgba(2,7,19,.12) 42%,rgba(2,7,19,.82)),
+    url("./assets/demon-snike-home-bg.svg") center center/cover no-repeat!important;
+  background-attachment:scroll!important;
+}
+#title.home-page .home-header{
+  background:linear-gradient(180deg,rgba(5,12,30,.94),rgba(5,12,30,.72))!important;
+  border-bottom-color:rgba(60,170,230,.42)!important;
+  backdrop-filter:blur(10px);
+}
+#title.home-page .brand-copy small{color:#37d8ff!important;letter-spacing:.12em}
+#title.home-page .brand-copy b{font-family:"Barlow",sans-serif!important;letter-spacing:.04em}
+#title.home-page .home-kicker{color:#37d8ff!important;letter-spacing:.34em!important}
+#title.home-page #home-title{
+  font-family:"Playfair Display",Georgia,serif!important;
+  font-weight:800!important;letter-spacing:-.025em!important;
+  line-height:.98!important;text-transform:uppercase;
+}
+#title.home-page #home-title span{
+  color:#37d8ff!important;
+  background:linear-gradient(180deg,#c5f8ff,#37d8ff 72%,#159ddf);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 16px rgba(40,200,255,.34));
+}
+#title.home-page .home-play-button{
+  transform:skewX(-3deg)!important;
+  background:linear-gradient(180deg,rgba(15,85,128,.97),rgba(8,43,78,.97))!important;
+  border-color:#4fe0ff!important;
+  box-shadow:0 0 30px rgba(55,216,255,.36),inset 0 0 18px rgba(120,230,255,.2)!important;
+}
+#title.home-page .home-mode-card{
+  background:linear-gradient(160deg,rgba(18,52,92,.78),rgba(7,18,40,.9))!important;
+  border-color:rgba(70,190,255,.5)!important;
+  backdrop-filter:blur(8px);
+}
+#title.home-page .home-showcase{
+  background:linear-gradient(160deg,rgba(18,52,92,.78),rgba(7,18,40,.9))!important;
+  border-color:rgba(70,190,255,.62)!important;
+  backdrop-filter:blur(8px);
+}
+#title.home-page .showcase-art{
+  background:
+    linear-gradient(180deg,rgba(2,12,25,.02),rgba(2,12,25,.35)),
+    url("./assets/demon-snike-home-bg.svg") center 58%/cover!important;
+}
+#title.home-page .home-shortcuts button{
+  background:linear-gradient(160deg,rgba(18,52,92,.76),rgba(7,18,40,.9))!important;
+  border-color:rgba(70,190,255,.5)!important;
+  backdrop-filter:blur(8px);
+}
+#title.home-page .home-disclosure{
+  background:linear-gradient(160deg,rgba(18,52,92,.82),rgba(7,18,40,.94))!important;
+  border-color:rgba(70,190,255,.42)!important;
+}
+#title.home-page .top-nav button{font-family:"Barlow",sans-serif!important}
+@media(max-width:760px){
+  #title.home-page{background-position:58% center!important}
+  #title.home-page .home-header{backdrop-filter:blur(7px)}
+  #title.home-page .home-layout{padding-top:30px!important}
+  #title.home-page .home-showcase{backdrop-filter:blur(5px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #title.home-page *,#title.home-page *::before,#title.home-page *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
