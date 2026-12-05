@@ -418,20 +418,25 @@
       return;
     }
 
-    if (owner !== currentUserId) {
-      say('Hay progreso local y en la nube que no coincide.', true);
-      setDetail('Para proteger datos de otra cuenta, elige manualmente si subes este dispositivo o restauras la nube.');
+    if (owner && owner !== currentUserId) {
+      say('Hay datos locales vinculados a otra cuenta.', true);
+      setDetail('No se modificó ninguna copia. Consulta las copias y elige manualmente para evitar mezclar cuentas.');
       return;
     }
 
     const localTime = payloadTime(localPayload);
     const remoteTime = payloadTime(lastRemotePayload);
-    if (localTime > remoteTime) {
-      await upload(true);
-      return;
-    }
     if (remoteTime > localTime) {
       await restore(true);
+      return;
+    }
+    if (localTime > remoteTime) {
+      if (owner === currentUserId) {
+        await upload(true);
+      } else {
+        say('El progreso local parece más reciente que la nube.', true);
+        setDetail('No se subió automáticamente porque este dispositivo aún no está vinculado a esta cuenta. Compara las copias manualmente.');
+      }
       return;
     }
 
