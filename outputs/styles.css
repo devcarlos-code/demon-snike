@@ -2552,3 +2552,27 @@ body.reduce-motion #title.home-page::after,body.reduce-motion .home-mark::after,
 @media(prefers-reduced-motion:reduce){
  #title.home-page .home-mark:after{animation:none!important}
 }
+
+
+/* Independent destination pages: hero hub, game modes and settings */
+.hero-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.hero-hub-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:230px;padding:24px;background:linear-gradient(145deg,#071b2d,#08101e 75%);border-color:#168eb4}
+.hero-hub-icon{display:grid;place-items:center;width:54px;height:54px;border:1px solid #1bbce4;border-radius:14px;background:#06243a;color:#55dfff;font-size:30px;box-shadow:0 0 24px #00bde533}
+.hero-hub-card>b{font:800 12px Arial,sans-serif;letter-spacing:.15em;color:#d9f4ff}
+.hero-hub-card>p{flex:1;margin:0;color:#91aebe;font:13px/1.6 Arial,sans-serif}
+.hero-hub-card>button{padding:11px 14px!important;border:1px solid #168eb4!important;border-radius:8px!important;background:#08243a!important;color:#bceeff!important;font:800 10px Arial,sans-serif!important;letter-spacing:.1em!important}
+.mode-detail-panel{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:24px;padding:clamp(20px,4vw,36px);background:linear-gradient(145deg,#071c30,#080e1c 78%);border-color:#168eb4}
+.mode-detail-symbol{display:grid;place-items:center;aspect-ratio:1;border:1px solid #19b9df;border-radius:24px;background:radial-gradient(circle,#0a5272,#071a2d 68%);color:#62e5ff;font-size:76px;text-shadow:0 0 28px #00cfff99;box-shadow:inset 0 0 35px #00a9d533,0 0 25px #00bde522}
+.mode-detail-panel>div:last-child>b{font:800 14px Arial,sans-serif;letter-spacing:.16em;color:#e2f6ff}
+.mode-detail-panel p{max-width:680px;color:#a3bacb;font:14px/1.7 Arial,sans-serif}
+.mode-detail-panel .home-play-button{margin-top:10px}
+#settingsPage .settings-panel{margin-top:12px}
+#settingsPage .settings-section{border-color:#16445e}
+#settingsPage .settings-section-head{color:#d9f3ff}
+#settingsPage .settings-section-head>b{color:#c8efff}
+@media(max-width:760px){
+ .hero-hub-grid{grid-template-columns:1fr}
+ .hero-hub-card{min-height:0}
+ .mode-detail-panel{grid-template-columns:1fr}
+ .mode-detail-symbol{width:100px;font-size:58px}
+}
