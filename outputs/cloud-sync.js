@@ -10,6 +10,8 @@
     'arena_serpientes_best'
   ];
   const IMPORT_BACKUP_KEY = 'demon_snike_pre_cloud_import_backup_v1';
+  const SYNC_OWNER_KEY = 'demon_snike_cloud_sync_owner_v1';
+  const AUTO_SYNC_DELAY = 3500;
   const $ = id => document.getElementById(id);
   const panel = $('cloudSyncPanel');
   const client = window.DemonSnikeSupabase;
@@ -28,6 +30,12 @@
   let hasInspection = false;
   let lastLocalFingerprint = null;
   let lastLocalPayloadFingerprint = null;
+  let autoSyncTimer = null;
+  let autoSyncReady = false;
+  let autoSyncDirty = false;
+  let autoSyncPaused = false;
+  let sessionEpoch = 0;
+  let sessionUserId = null;
 
   function say(message, isError) {
     if (status) {
@@ -184,7 +192,7 @@
     if (restoreButton) restoreButton.disabled = false;
   }
 
-  async function upload() {
+  async function upload(isAutomatic = false) {
     if (!currentUserId) throw new Error('Inicia sesión para sincronizar.');
     if (!hasInspection || lastRemoteRevision === null || !lastLocalPayloadFingerprint) throw new Error('Primero consulta la nube y comprueba que el guardado local sea válido.');
     const payload = makePayload();
@@ -232,11 +240,13 @@
     lastRemoteRevision = result && Number(result.revision);
     lastRemotePayload = payload;
     hasRemote = true;
+    autoSyncReady = true;
+    try { localStorage.setItem(SYNC_OWNER_KEY, currentUserId); } catch (_) {}
     hasInspection = true;
     lastLocalFingerprint = JSON.stringify(readLocalStorage());
     lastLocalPayloadFingerprint = JSON.stringify(makePayload());
     if (restoreButton) restoreButton.disabled = false;
-    say('Progreso local subido correctamente.', false);
+    say(isAutomatic ? 'Progreso sincronizado automáticamente.' : 'Progreso local subido correctamente.', false);
     setDetail('Nueva revisión de nube: ' + (lastRemoteRevision || 'confirmada') +
       '. Los datos locales no se modificaron.');
   }
@@ -268,7 +278,7 @@
     return before;
   }
 
-  async function restore() {
+  async function restore(isAutomatic = false) {
     if (!currentUserId || !hasInspection || !lastRemotePayload || lastRemoteRevision === null) throw new Error('Primero consulta y confirma que existe una copia de nube.');
     if (JSON.stringify(readLocalStorage()) !== lastLocalFingerprint) {
       hasInspection = false;
@@ -291,6 +301,7 @@
     const storage = lastRemotePayload.storage;
     validateStorage(storage);
     const before = createAndVerifyLocalBackup();
+    autoSyncPaused = true;
 
     try {
       LOCAL_KEYS.forEach(key => {
@@ -310,10 +321,12 @@
           if (value !== null && value !== undefined) localStorage.setItem(key, value);
         } catch (_) {}
       });
+      autoSyncPaused = false;
       throw new Error('La restauración falló y se recuperaron los datos anteriores del dispositivo. ' + (error.message || ''));
     }
 
-    say('Copia restaurada y verificada. Recargando el juego…', false);
+    try { localStorage.setItem(SYNC_OWNER_KEY, currentUserId); } catch (_) {}
+    say(isAutomatic ? 'Copia de nube restaurada automáticamente. Recargando…' : 'Copia restaurada y verificada. Recargando el juego…', false);
     setDetail('El respaldo previo quedó guardado en este dispositivo.');
     window.setTimeout(() => window.location.reload(), 500);
   }
@@ -331,12 +344,194 @@
     }
   }
 
-  if (inspectButton) inspectButton.addEventListener('click', () => run(inspect));
+  if (inspectButton) inspectButton.addEventListener('click', () => {
+    autoSyncReady = false;
+    autoSyncDirty = false;
+    clearAutoSyncTimer();
+    run(inspect);
+  });
   if (uploadButton) uploadButton.addEventListener('click', () => run(upload));
   if (restoreButton) restoreButton.addEventListener('click', () => run(restore));
 
+  function stableValue(value) {
+    if (Array.isArray(value)) return value.map(stableValue);
+    if (isRecord(value)) {
+      const sorted = {};
+      Object.keys(value).sort().forEach(key => { sorted[key] = stableValue(value[key]); });
+      return sorted;
+    }
+    return value;
+  }
+
+  function stableStringify(value) { return JSON.stringify(stableValue(value)); }
+
+  function payloadTime(payload) {
+    const value = payload && payload.saved_at ? Date.parse(payload.saved_at) : 0;
+    return Number.isFinite(value) ? value : 0;
+  }
+
+  function clearAutoSyncTimer() {
+    if (autoSyncTimer !== null) window.clearTimeout(autoSyncTimer);
+    autoSyncTimer = null;
+  }
+
+  function scheduleAutoSync() {
+    if (!currentUserId || !autoSyncReady || autoSyncPaused) return;
+    autoSyncDirty = true;
+    clearAutoSyncTimer();
+    autoSyncTimer = window.setTimeout(() => runAutomaticSync(), AUTO_SYNC_DELAY);
+  }
+
+  async function bootstrapAutomaticSync(epoch) {
+    await inspect();
+    if (epoch !== sessionEpoch || !currentUserId) return;
+    let localPayload = null;
+    try { localPayload = makePayload(); } catch (_) {}
+    const owner = localStorage.getItem(SYNC_OWNER_KEY);
+
+    if (!hasRemote) {
+      if (!localPayload) {
+        autoSyncReady = true;
+        say('Sincronización automática activada. El primer guardado válido se subirá a la nube.', false);
+        setDetail('El progreso se sincronizará después de guardar una partida.');
+        return;
+      }
+      if (owner && owner !== currentUserId) {
+        say('Hay datos locales de otra cuenta. No se subirán automáticamente.', true);
+        setDetail('Consulta las copias y elige manualmente para evitar mezclar cuentas.');
+        return;
+      }
+      await upload(true);
+      return;
+    }
+
+    if (!localPayload) {
+      await restore(true);
+      return;
+    }
+
+    if (stableStringify(localPayload) === stableStringify(lastRemotePayload)) {
+      try { localStorage.setItem(SYNC_OWNER_KEY, currentUserId); } catch (_) {}
+      autoSyncReady = true;
+      say('Progreso actualizado. Sincronización automática activada.', false);
+      setDetail('Este dispositivo y la nube tienen la misma copia. Los próximos guardados se sincronizarán solos.');
+      return;
+    }
+
+    if (owner !== currentUserId) {
+      say('Hay progreso local y en la nube que no coincide.', true);
+      setDetail('Para proteger datos de otra cuenta, elige manualmente si subes este dispositivo o restauras la nube.');
+      return;
+    }
+
+    const localTime = payloadTime(localPayload);
+    const remoteTime = payloadTime(lastRemotePayload);
+    if (localTime > remoteTime) {
+      await upload(true);
+      return;
+    }
+    if (remoteTime > localTime) {
+      await restore(true);
+      return;
+    }
+
+    say('Hay dos copias distintas con la misma fecha.', true);
+    setDetail('No se sobrescribió ninguna. Consulta las copias y elige manualmente cuál conservar.');
+  }
+
+  async function runAutomaticSync() {
+    autoSyncTimer = null;
+    if (!currentUserId || !autoSyncReady || autoSyncPaused || !autoSyncDirty) return;
+    if (busy) {
+      autoSyncTimer = window.setTimeout(() => runAutomaticSync(), 1800);
+      return;
+    }
+    autoSyncDirty = false;
+    busy = true;
+    setBusy(true);
+    let failed = false;
+    try {
+      const localPayload = makePayload();
+      const remote = await readRemote();
+      if (!remote) {
+        await inspect();
+        if (!hasRemote && lastLocalPayloadFingerprint) await upload(true);
+        return;
+      }
+      if (lastRemoteRevision === null) {
+        autoSyncReady = false;
+        say('Se necesita comparar las copias antes de sincronizar.', true);
+        setDetail('Pulsa «Consultar nube» para resolver la diferencia de forma segura.');
+        return;
+      }
+      if (Number(remote.revision) !== lastRemoteRevision) {
+        if (stableStringify(remote.payload) === stableStringify(lastRemotePayload)) {
+          lastRemoteRevision = Number(remote.revision);
+          lastRemotePayload = remote.payload;
+        } else {
+          autoSyncReady = false;
+          say('Otro dispositivo modificó la copia de nube.', true);
+          setDetail('No se sobrescribió ningún progreso. Consulta las copias para resolver el conflicto.');
+          return;
+        }
+      }
+      if (stableStringify(remote.payload) === stableStringify(localPayload)) {
+        lastRemotePayload = remote.payload;
+        lastLocalFingerprint = JSON.stringify(readLocalStorage());
+        lastLocalPayloadFingerprint = JSON.stringify(localPayload);
+        say('Progreso sincronizado.', false);
+        setDetail('Este dispositivo y la nube están actualizados.');
+        return;
+      }
+      const expectedRevision = lastRemoteRevision;
+      await inspect();
+      if (lastRemoteRevision !== expectedRevision) {
+        autoSyncReady = false;
+        say('La nube cambió durante la sincronización.', true);
+        setDetail('No se sobrescribió la copia nueva. Consulta la nube para resolver el conflicto.');
+        return;
+      }
+      await upload(true);
+    } catch (error) {
+      failed = true;
+      autoSyncDirty = true;
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      say(offline ? 'Sin conexión. El progreso sigue guardado en este dispositivo.' : 'No se pudo sincronizar. El progreso local está protegido.', true);
+      setDetail('Se volverá a intentar cuando regrese la conexión o después del próximo guardado.');
+      console.warn('Sincronización automática Demon-Snike:', error && error.code);
+    } finally {
+      setBusy(false);
+      if (!failed && autoSyncDirty && autoSyncReady && !autoSyncPaused && navigator.onLine !== false) scheduleAutoSync();
+    }
+  }
+
+  function watchLocalStorage() {
+    if (Storage.prototype.__demonSnikeCloudWatch) return;
+    const originalSetItem = Storage.prototype.setItem;
+    const originalRemoveItem = Storage.prototype.removeItem;
+    Storage.prototype.setItem = function (key, value) {
+      const result = originalSetItem.call(this, key, value);
+      if (this === window.localStorage && LOCAL_KEYS.includes(String(key)) && !autoSyncPaused) scheduleAutoSync();
+      return result;
+    };
+    Storage.prototype.removeItem = function (key) {
+      const result = originalRemoveItem.call(this, key);
+      if (this === window.localStorage && LOCAL_KEYS.includes(String(key)) && !autoSyncPaused) scheduleAutoSync();
+      return result;
+    };
+    Object.defineProperty(Storage.prototype, '__demonSnikeCloudWatch', { value: true });
+  }
+
   function setSession(session) {
-    currentUserId = session && session.user ? session.user.id : null;
+    const nextUserId = session && session.user ? session.user.id : null;
+    if (nextUserId === sessionUserId) return;
+    sessionUserId = nextUserId;
+    sessionEpoch++;
+    clearAutoSyncTimer();
+    autoSyncDirty = false;
+    autoSyncReady = false;
+    autoSyncPaused = false;
+    currentUserId = nextUserId;
     if (panel) panel.hidden = !currentUserId;
     if (inspectButton) inspectButton.disabled = !currentUserId;
     if (uploadButton) uploadButton.disabled = !currentUserId || !hasInspection || !lastLocalPayloadFingerprint;
@@ -348,13 +543,26 @@
     lastLocalFingerprint = null;
     lastLocalPayloadFingerprint = null;
     if (currentUserId) {
-      say('Cuenta conectada · consulta la nube para comparar las copias.', false);
-      setDetail('No se sube ni se descarga nada automáticamente.');
+      say('Cuenta conectada · comprobando las copias…', false);
+      setDetail('La sincronización automática se activará cuando se verifique qué copia conservar.');
+      const epoch = sessionEpoch;
+      run(() => bootstrapAutomaticSync(epoch));
     } else {
-      say('Inicia sesión para usar la sincronización manual.', false);
-      setDetail('');
+      say('Inicia sesión para sincronizar tu progreso.', false);
+      setDetail('La sincronización automática se activa al iniciar sesión.');
     }
   }
+
+  watchLocalStorage();
+  window.addEventListener('storage', event => {
+    if (LOCAL_KEYS.includes(event.key) && !autoSyncPaused) scheduleAutoSync();
+  });
+  window.addEventListener('online', () => {
+    if (autoSyncDirty && currentUserId && autoSyncReady) scheduleAutoSync();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && autoSyncDirty && currentUserId && autoSyncReady) scheduleAutoSync();
+  });
 
   client.auth.onAuthStateChange((_event, session) => setSession(session));
   client.auth.getSession().then(({ data, error }) => {
