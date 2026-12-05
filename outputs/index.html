@@ -85,14 +85,32 @@
           <p class="sub">Eres un demonio hambriento. <strong>Devora las hordas, evoluciona tus poderes</strong> y enfréntate al Rey Serpiente.</p>
           <div class="home-primary-actions">
             <button id="go" type="button" class="home-play-button"><span>▶ JUGAR AHORA</span><small>ENTRA EN LA ARENA</small></button>
-            <button id="homeContinue" class="home-continue" type="button" hidden><span>CONTINUAR PARTIDA</span><small>RETOMA TU CACERÍA</small></button>
+            
           </div>
           <div class="home-mode-grid">
             <button id="campaignGo" class="home-mode-card campaign-mode" type="button"><span class="mode-icon">⚑</span><b>CAMPAÑA</b><small>100 niveles</small></button>
             <button id="goSurvivalShortcut" class="home-mode-card survival-mode" type="button"><span class="mode-icon">⚔</span><b>SUPERVIVENCIA</b><small>Hordas crecientes</small></button>
             <button id="goWavesShortcut" class="home-mode-card waves-mode" type="button"><span class="mode-icon">∞</span><b>OLEADAS INFINITAS</b><small>Resiste cuanto puedas</small></button>
           </div>
-          <div class="home-drawers">
+        </section>
+        <aside class="home-showcase" aria-label="Resumen de la arena">
+          <div class="showcase-top"><span class="showcase-live"><i></i> TEMPORADA 1</span><span class="showcase-code">LA ARENA ESTÁ ABIERTA</span></div>
+          <div class="showcase-art" aria-hidden="true">
+            <div class="arena-rune"></div><div class="arena-ring ring-a"></div><div class="arena-ring ring-b"></div>
+            <div class="arena-serpent">〰</div><div class="arena-flame flame-a"></div><div class="arena-flame flame-b"></div>
+          </div>
+          <div class="showcase-caption"><span>EL DESAFÍO COMIENZA</span><b>DOMINA LA ARENA.</b><p>Cada oleada te acerca al Rey Serpiente. Cada elección define tu forma de combatir.</p></div>
+          <div id="homeStats" class="showcase-stats" aria-live="polite"></div>
+          <button id="homeContinue" class="home-continue" type="button" hidden><span>▷ CONTINUAR PARTIDA</span><small>RETOMA TU CACERÍA</small></button>
+          <div class="showcase-bottom"><span>TU TESORO</span><b>◈ <strong id="homeCoins">0</strong> MONEDAS <i>↗</i></b></div>
+        </aside>
+      </main>
+      <section class="home-shortcuts" aria-label="Accesos rápidos">
+        <button type="button" data-page="skillsPage"><span>ϟ</span><b>HABILIDADES</b><small>Mejora y combina poderes</small><i>›</i></button>
+        <button type="button" data-page="skinsPage"><span>◇</span><b>PIELES</b><small>Personaliza tu serpiente</small><i>›</i></button>
+        <button type="button" data-page="profilePage"><span>♜</span><b>PROGRESO</b><small>Estadísticas y récords</small><i>›</i></button>
+      </section>
+                <div class="home-drawers">
             <details class="home-disclosure">
               <summary><span class="disclosure-copy"><b>INFORMACIÓN DE SUPERVIVENCIA</b><small>Estadísticas · controles · combos</small></span><span class="disclosure-mark" aria-hidden="true"></span></summary>
               <div class="home-disclosure-body">
@@ -113,25 +131,7 @@
               </div>
             </details>
           </div>
-        </section>
-        <aside class="home-showcase" aria-label="Resumen de la arena">
-          <div class="showcase-top"><span class="showcase-live"><i></i> TEMPORADA 1</span><span class="showcase-code">LA ARENA ESTÁ ABIERTA</span></div>
-          <div class="showcase-art" aria-hidden="true">
-            <div class="arena-rune"></div><div class="arena-ring ring-a"></div><div class="arena-ring ring-b"></div>
-            <div class="arena-serpent">〰</div><div class="arena-flame flame-a"></div><div class="arena-flame flame-b"></div>
-          </div>
-          <div class="showcase-caption"><span>EL DESAFÍO COMIENZA</span><b>DOMINA LA ARENA.</b><p>Cada oleada te acerca al Rey Serpiente. Cada elección define tu forma de combatir.</p></div>
-          <div class="showcase-stats">
-            <div><b>18</b><span>HABILIDADES</span></div><div><b>06</b><span>COMBOS</span></div><div><b>100</b><span>NIVELES</span></div>
-          </div>
-          <div class="showcase-bottom"><span>TU TESORO</span><b>◈ <strong id="homeCoins">0</strong> MONEDAS <i>↗</i></b></div>
-        </aside>
-      </main>
-      <section class="home-shortcuts" aria-label="Accesos rápidos">
-        <button type="button" data-page="skillsPage"><span>ϟ</span><b>HABILIDADES</b><small>Mejora y combina poderes</small><i>›</i></button>
-        <button type="button" data-page="skinsPage"><span>◇</span><b>PIELES</b><small>Personaliza tu serpiente</small><i>›</i></button>
-        <button type="button" data-page="profilePage"><span>♜</span><b>PROGRESO</b><small>Estadísticas y récords</small><i>›</i></button>
-      </section>
+
     </div>
     <section class="section-page campaign-page" id="campaignPage" aria-labelledby="campaignPageTitle">
 <header class="section-header"><button class="section-back" type="button" data-page="homeView">← VOLVER</button><div class="section-brand"><span>☠</span><div><small>DEMON-SNIKE / CAMPAÑA</small><b>CAMINO DE CONQUISTA</b></div></div><div class="section-wallet">PROGRESO <b id="campaignProgress">00/100</b></div></header>
