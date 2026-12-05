@@ -442,6 +442,8 @@
       return;
     }
     autoSyncDirty = false;
+    busy = true;
+    setBusy(true);
     try {
       const localPayload = makePayload();
       const remote = await readRemote();
@@ -490,6 +492,9 @@
       say(offline ? 'Sin conexión. El progreso sigue guardado en este dispositivo.' : 'No se pudo sincronizar. El progreso local está protegido.', true);
       setDetail('Se volverá a intentar cuando regrese la conexión o después del próximo guardado.');
       console.warn('Sincronización automática Demon-Snike:', error && error.code);
+    } finally {
+      setBusy(false);
+      if (autoSyncDirty && autoSyncReady && !autoSyncPaused && navigator.onLine !== false) scheduleAutoSync();
     }
   }
 
