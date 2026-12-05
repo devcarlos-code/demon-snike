@@ -9,11 +9,11 @@
     // ---- Ajustes del jugador (perfil ▸ ajustes) ----
     const SETTINGS_KEY='demon_snike_settings_v1';
     const GFX_PRESETS={low:{enemies:10,shots:70,parts:28},mid:{enemies:mobile?13:16,shots:mobile?90:110,parts:mobile?44:58},high:{enemies:mobile?16:22,shots:mobile?115:150,parts:mobile?62:84}};
-    const SETTINGS_DEFAULTS={quality:'auto',liveArena:true,particles:true,shake:true,reduceMotion:false,contrast:false,sound:true,musicVolume:66,sfxVolume:80,minimap:true,fps:false};
+    const SETTINGS_DEFAULTS={quality:'auto',particles:true,shake:true,reduceMotion:false,contrast:false,sound:true,musicVolume:66,sfxVolume:80,minimap:true,fps:false};
     let settings={...SETTINGS_DEFAULTS};
     try{const stored=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'null');if(isPlainRecord(stored))settings={...SETTINGS_DEFAULTS,...stored}}catch(error){console.warn('No se pudieron leer los ajustes guardados',error)}
     if(!['auto','low','mid','high'].includes(settings.quality))settings.quality='auto';
-    for(const key of ['liveArena','particles','shake','reduceMotion','contrast','sound','minimap','fps'])if(typeof settings[key]!=='boolean')settings[key]=SETTINGS_DEFAULTS[key];
+    for(const key of ['particles','shake','reduceMotion','contrast','sound','minimap','fps'])if(typeof settings[key]!=='boolean')settings[key]=SETTINGS_DEFAULTS[key];
     for(const key of ['musicVolume','sfxVolume']){const value=Number(settings[key]);settings[key]=Number.isFinite(value)?Math.max(0,Math.min(100,value)):SETTINGS_DEFAULTS[key]}
     let lowEndDevice=autoLowEnd;
     let MAX_ACTIVE_ENEMIES=10,MAX_ACTIVE_SHOTS=70,FX_PART_LIMIT=28;
@@ -304,7 +304,6 @@
      }
      function applySettings(){
        refreshGraphicsLimits();
-       document.body.classList.toggle('lv-glass',settings.liveArena);
        document.body.classList.toggle('reduce-motion',settings.reduceMotion);
        document.body.classList.toggle('hi-contrast',settings.contrast);
        RM=RM_MQ.matches||settings.reduceMotion;
