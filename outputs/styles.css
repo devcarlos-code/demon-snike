@@ -2580,3 +2580,11 @@ body.reduce-motion #title.home-page::after,body.reduce-motion .home-mark::after,
 /* Fail-safe: una sola vista visible dentro del menú principal */
 #title [hidden]{display:none!important}
 #title>.section-page[aria-hidden="true"]{display:none!important}
+
+/* DS FIX: renderizar exactamente una vista del menú, nunca apilarlas */
+#title > .home-view,
+#title > .section-page{grid-area:1 / 1 / -1 / -1!important;min-width:0;align-self:stretch;}
+#title > .home-view:not(.is-active),
+#title > .section-page:not(.is-active){display:none!important;visibility:hidden!important;pointer-events:none!important;}
+#title > .home-view.is-active,
+#title > .section-page.is-active{display:flex!important;visibility:visible!important;pointer-events:auto!important;}
