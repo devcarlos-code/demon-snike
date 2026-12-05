@@ -444,6 +444,7 @@
     autoSyncDirty = false;
     busy = true;
     setBusy(true);
+    let failed = false;
     try {
       const localPayload = makePayload();
       const remote = await readRemote();
@@ -487,6 +488,7 @@
       }
       await upload(true);
     } catch (error) {
+      failed = true;
       autoSyncDirty = true;
       const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
       say(offline ? 'Sin conexión. El progreso sigue guardado en este dispositivo.' : 'No se pudo sincronizar. El progreso local está protegido.', true);
@@ -494,7 +496,7 @@
       console.warn('Sincronización automática Demon-Snike:', error && error.code);
     } finally {
       setBusy(false);
-      if (autoSyncDirty && autoSyncReady && !autoSyncPaused && navigator.onLine !== false) scheduleAutoSync();
+      if (!failed && autoSyncDirty && autoSyncReady && !autoSyncPaused && navigator.onLine !== false) scheduleAutoSync();
     }
   }
 
