@@ -3001,3 +3001,89 @@ body.reduce-motion #loader .ds-load-grid,body.reduce-motion #loader .ds-load-sca
   #title.home-page .showcase-art { height: 76px !important; }
   #title.home-page .home-shortcuts button { min-height: 46px !important; }
 }
+
+
+/* DEMON-SNIKE · Corrección de cabecera en móvil horizontal */
+@media (max-width: 760px) and (orientation: landscape) {
+  #title.home-page .home-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+    row-gap: 5px !important;
+    flex-wrap: initial !important;
+    padding: 5px 2px 7px !important;
+  }
+  #title.home-page .brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0 !important;
+    gap: 6px !important;
+  }
+  #title.home-page .home-mark {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 18px !important;
+    flex: 0 0 32px;
+  }
+  #title.home-page .brand-copy { min-width: 0; gap: 2px !important; }
+  #title.home-page .brand-copy small {
+    font-size: 7px !important;
+    letter-spacing: .12em !important;
+  }
+  #title.home-page .brand-copy b {
+    font-size: 9px !important;
+    letter-spacing: .025em !important;
+    white-space: nowrap;
+  }
+  #title.home-page .home-topline {
+    display: contents !important;
+  }
+  #title.home-page .home-topline > span { display: none !important; }
+  #title.home-page #installApp {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    min-height: 30px !important;
+    padding: 5px 9px !important;
+    font-size: 8px !important;
+    white-space: nowrap;
+  }
+  #title.home-page .top-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    order: initial !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 1px 0 3px !important;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+  }
+  #title.home-page .top-nav::-webkit-scrollbar { display: none; }
+  #title.home-page .top-nav button {
+    flex: 0 0 auto !important;
+    min-height: 29px !important;
+    padding: 5px 8px !important;
+    font-size: 8px !important;
+  }
+  #title.home-page .home-layout {
+    padding-top: 8px !important;
+    gap: 9px !important;
+  }
+}
+@media (max-width: 760px) and (orientation: landscape) and (max-height: 460px) {
+  #title.home-page { padding-top: max(3px, env(safe-area-inset-top)) !important; }
+  #title.home-page .home-header { padding-top: 3px !important; padding-bottom: 5px !important; }
+  #title.home-page .home-layout { padding-top: 5px !important; }
+  #title.home-page .home-kicker { margin-bottom: 5px !important; font-size: 8px !important; }
+  #title.home-page .home-primary-actions { margin: 6px 0 !important; }
+  #title.home-page .home-play-button { min-height: 42px !important; }
+}
