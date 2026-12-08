@@ -2785,3 +2785,219 @@ body.reduce-motion #title.home-page *,body.reduce-motion #title.home-page *::bef
 @media(max-height:620px){#loader .ds-load-content{gap:7px;padding-top:25px}#loader .ds-load-ring{width:clamp(130px,25vh,170px)}#loader .ds-load-tip{display:none}#loader .ds-load-log{height:25px}}
 @media(prefers-reduced-motion:reduce){#loader .ds-load-grid,#loader .ds-load-scan,#loader .ds-load-orbit,#loader .ds-load-rune{animation:none!important}}
 body.reduce-motion #loader .ds-load-grid,body.reduce-motion #loader .ds-load-scan,body.reduce-motion #loader .ds-load-orbit,body.reduce-motion #loader .ds-load-rune{animation:none!important}
+
+
+/* DEMON-SNIKE · Ajustes responsive móviles (HUD, controles y navegación) */
+@media (max-width: 760px) {
+  #hud {
+    top: max(6px, env(safe-area-inset-top));
+    left: 8px;
+    right: 8px;
+    gap: 7px;
+    font-size: 10px;
+    letter-spacing: .07em;
+  }
+  #hud .bars { max-width: min(42vw, 220px); }
+  #hud .bar { height: 7px; margin-bottom: 3px; }
+  #lv { line-height: 1.35; font-size: 10px; }
+  #radar {
+    width: clamp(76px, 19vw, 108px) !important;
+    height: auto !important;
+    top: calc(env(safe-area-inset-top, 0px) + 48px) !important;
+    right: 8px !important;
+    left: auto !important;
+    opacity: .82;
+  }
+  #keys {
+    left: auto;
+    right: max(8px, env(safe-area-inset-right, 0px));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 9px);
+    width: min(58vw, 300px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+    gap: 6px;
+  }
+  #keys .k, #keys .titan-ultimate {
+    width: clamp(42px, 11vw, 54px);
+    height: clamp(42px, 11vw, 54px);
+    min-width: 0;
+    min-height: 0;
+    padding: 3px;
+    border-width: 1px;
+    font-size: 9px;
+  }
+  #keys .k b, #keys .titan-ultimate b { font-size: 17px; }
+  #keys .k span, #keys .titan-ultimate span { font-size: 7px; }
+  #joystick {
+    left: max(10px, env(safe-area-inset-left, 0px));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    width: clamp(88px, 23vw, 112px);
+    height: clamp(88px, 23vw, 112px);
+  }
+  #joyknob { width: 42px; height: 42px; }
+  #title.home-page {
+    padding: max(12px, env(safe-area-inset-top)) 4vw max(18px, env(safe-area-inset-bottom)) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  #title.home-page > .home-view, #title.home-page > .section-page {
+    min-height: 100%;
+    height: auto;
+  }
+  #title.home-page .home-header {
+    position: relative;
+    z-index: 4;
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 10px !important;
+    padding: 8px 2px 10px !important;
+  }
+  #title.home-page .brand { gap: 7px; }
+  #title.home-page .top-nav {
+    order: 3;
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    gap: 5px;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0 5px;
+    scrollbar-width: thin;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+  }
+  #title.home-page .top-nav button {
+    flex: 0 0 auto;
+    min-height: 34px !important;
+    padding: 6px 9px !important;
+    font-size: 9px !important;
+  }
+  #title.home-page .home-layout {
+    width: 100% !important;
+    padding: 20px 0 16px !important;
+    gap: 16px !important;
+  }
+  #title.home-page .home-play-button {
+    min-height: 58px !important;
+    padding: 10px 16px !important;
+  }
+  #title.home-page .home-mode-card {
+    min-height: 82px !important;
+    padding: 10px 8px !important;
+  }
+  #title.home-page .home-shortcuts {
+    width: 100% !important;
+    margin: 0 auto 14px !important;
+    gap: 8px !important;
+  }
+  #title.home-page .home-shortcuts button {
+    min-height: 62px !important;
+    padding: 10px 12px !important;
+  }
+  #title.home-page .home-drawers { width: 100% !important; margin-bottom: 18px !important; }
+  #title.home-page .section-header {
+    position: relative;
+    top: auto;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  #title.home-page .section-back {
+    min-height: 36px;
+    padding: 7px 10px !important;
+    font-size: 10px !important;
+  }
+  #title.home-page .section-brand { flex: 1 1 150px; min-width: 0; }
+  #title.home-page .section-wallet {
+    flex: 1 1 100%;
+    text-align: right;
+    font-size: 9px;
+  }
+  #title.home-page .section-content {
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+    padding: 16px 4vw 28px;
+  }
+  #title.home-page .section-intro { margin-bottom: 16px; }
+  #title.home-page .section-intro h2 { font-size: clamp(23px, 7vw, 34px); }
+  #title.home-page .section-content button { max-width: 100%; }
+}
+
+@media (max-width: 760px) and (orientation: landscape) {
+  #hud {
+    left: 8px;
+    right: 8px;
+    top: max(4px, env(safe-area-inset-top));
+    font-size: 9px;
+  }
+  #hud .bars { max-width: 28vw; }
+  #radar {
+    width: 70px !important;
+    top: calc(env(safe-area-inset-top, 0px) + 34px) !important;
+    opacity: .68;
+  }
+  #keys {
+    right: max(8px, env(safe-area-inset-right, 0px));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+    width: auto;
+    display: flex;
+    gap: 5px;
+  }
+  #keys .k, #keys .titan-ultimate { width: 42px; height: 42px; }
+  #keys .k b, #keys .titan-ultimate b { font-size: 15px; }
+  #joystick {
+    width: 82px;
+    height: 82px;
+    left: max(8px, env(safe-area-inset-left, 0px));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 7px);
+  }
+  #joyknob { width: 36px; height: 36px; }
+  #title.home-page .home-header {
+    flex-wrap: nowrap !important;
+    padding: 6px 2px !important;
+  }
+  #title.home-page .top-nav {
+    order: initial;
+    flex: 1 1 auto;
+    width: auto;
+  }
+  #title.home-page .home-layout {
+    padding-top: 12px !important;
+    gap: 12px !important;
+  }
+  #title.home-page #home-title { font-size: clamp(30px, 7vw, 48px) !important; }
+  #title.home-page .home-primary-actions { margin: 12px 0 !important; }
+  #title.home-page .home-play-button { min-height: 48px !important; }
+  #title.home-page .home-mode-card { min-height: 64px !important; }
+  #title.home-page .home-showcase { min-height: 0 !important; }
+  #title.home-page .showcase-art { height: 100px !important; }
+  #title.home-page .home-shortcuts {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    margin-bottom: 10px !important;
+  }
+  #title.home-page .home-shortcuts button { min-height: 54px !important; }
+  #title.home-page .section-header { padding: 6px 10px; }
+  #title.home-page .section-content { padding-top: 10px; }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  #title.home-page { padding-top: max(4px, env(safe-area-inset-top)) !important; }
+  #title.home-page .home-header { padding-bottom: 5px !important; }
+  #title.home-page .home-layout { padding-top: 8px !important; }
+  #title.home-page .home-kicker { margin-bottom: 8px !important; }
+  #title.home-page .home-primary-actions { margin: 8px 0 !important; }
+  #title.home-page .home-showcase { padding: 10px !important; }
+  #title.home-page .showcase-art { height: 76px !important; }
+  #title.home-page .home-shortcuts button { min-height: 46px !important; }
+}
