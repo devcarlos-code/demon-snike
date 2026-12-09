@@ -6,11 +6,18 @@ const vm = require('vm');
 
 const gamePath = path.join(__dirname, '..', 'outputs', 'game.js');
 let src = fs.readFileSync(gamePath, 'utf8');
+let canvasDrawImageCalls = 0;
 // Exponer estado interno para inspección (los `let` de nivel superior no van a globalThis).
 src += '\n;function __peek(){return {state,pl,sessions,saveData,gameMode,en,activeSessionId}}';
 src += '\n;function __newGame(r,s){return newGame(r,s)}';
 src += '\n;function __setSave(v){saveData=v}';
 src += '\n;function __continue(id){return continueSavedGame(id)}';
+src += '\n;function __grassMarks(){return grassTracks.map(mark=>({...mark}))}';
+src += '\n;function __updateGrassTracks(dt){updateGrassTracks(dt)}';
+src += '\n;function __drawGrassTracks(){drawGrassTracks()}';
+src += '\n;function __previewEclipse(t){skillFx.length=0;skillFx.push({type:"eclipse",x:WORLD_W/2,y:WORLD_H/2,t,d:ECLIPSE_DURATION});drawSkillFx(1000+t*1000);drawEclipseForeground(1000+t*1000)}';
+src += '\n;function __previewTitan(){const oldGrowth=growthStacks,oldTitan={...titan};try{growthStacks=3;titan={...titan,active:5,cooldown:30,pulse:.14};drawDemon(2400);drawTitanPulse(2400);drawTitanOverlay(2400);new Snake(WORLD_W/2,WORLD_H/2,CF.basic,"basic").drawBone()}finally{growthStacks=oldGrowth;titan=oldTitan}}';
+src += '\n;function __eclipseWaveBoundary(){skillLoadout[3]="eclipse";if(!ownedSkills.includes("eclipse"))ownedSkills.push("eclipse");lvl=1;cd.f=37;fields.push({type:"eclipse",t:2},{type:"ember",t:2});skillFx.push({type:"eclipse",t:2,d:ECLIPSE_DURATION},{type:"frost_bloom",t:2,d:9.4});nextLevel();return {remainingCooldown:cd.f,eclipseFields:fields.filter(field=>field.type==="eclipse").length,otherFields:fields.filter(field=>field.type==="ember").length,eclipseFx:skillFx.filter(effect=>effect.type==="eclipse").length,otherFx:skillFx.filter(effect=>effect.type==="frost_bloom").length,duration:ECLIPSE_DURATION,baseCooldown:skillById("eclipse").cooldown}}';
 
 const args = process.argv.slice(2);
 const seed = args.includes('--seed');
@@ -24,6 +31,8 @@ function ctxProxy() {
       if (p === 'createPattern') return () => ({});
       if (p === 'measureText') return () => ({ width: 10 });
       if (p === 'getImageData') return () => ({ data: [] });
+      if (p === 'getTransform') return () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
+      if (p === 'drawImage') return () => { canvasDrawImageCalls++; };
       if (typeof p === 'symbol') return undefined;
       return () => {};
     },
@@ -75,7 +84,7 @@ function makeNode(tag) {
         case 'lastChild': return t.children[t.children.length - 1] || null;
         case 'lastElementChild': return t.children[t.children.length - 1] || null;
         case 'parentElement': case 'parentNode': return t._parent || null;
-        case 'width': case 'height': return t['_w'] !== undefined ? t['_w'] : 300;
+        case 'width': case 'height': return t[p] !== undefined ? t[p] : 300;
         case 'value': return t._value !== undefined ? t._value : '';
         case 'disabled': case 'hidden': return !!t['_' + p];
         case 'offsetWidth': return 100;
@@ -206,6 +215,40 @@ for (let i = 0; i < 5; i++) { const e = runFrame('frame' + i); if (e) break; }
 
 const peek = sandbox.__peek;
 if (typeof peek === 'function') console.log('estado:', JSON.stringify(peek().state));
+
+if (typeof sandbox.__grassMarks === 'function') {
+  const head = peek().pl.P[0];
+  sandbox.__updateGrassTracks(0);
+  head.x += 40;
+  sandbox.__updateGrassTracks(.016);
+  const marks = sandbox.__grassMarks();
+  if (!marks.length) throw new Error('No se creó la huella temporal del césped');
+  sandbox.__drawGrassTracks();
+  sandbox.__updateGrassTracks(2.81);
+  if (sandbox.__grassMarks().length) throw new Error('La huella del césped no se desvaneció');
+  console.log('OK césped: huella creada, renderizada y desvanecida');
+}
+
+if (typeof sandbox.__previewEclipse === 'function') {
+  const imageCallsBefore = canvasDrawImageCalls;
+  for (const phase of [0.2, 1.8, 3.8, 5.7]) sandbox.__previewEclipse(phase);
+  if (canvasDrawImageCalls <= imageCallsBefore) throw new Error('No se generó la refracción de la lente gravitacional');
+  console.log('OK Eclipse Absoluto: refracción, ecos de imagen y fases visuales renderizados');
+}
+
+if (typeof sandbox.__previewTitan === 'function') {
+  sandbox.__previewTitan();
+  console.log('OK Titán Despierto: espinas, cuernos, ondas y overlay renderizados');
+}
+
+if (typeof sandbox.__eclipseWaveBoundary === 'function') {
+  const result = sandbox.__eclipseWaveBoundary();
+  if (result.remainingCooldown !== 37 || result.eclipseFields !== 0 || result.eclipseFx !== 0 ||
+      result.otherFields !== 1 || result.otherFx !== 1 || result.duration !== 6 || result.baseCooldown !== 75) {
+    throw new Error('Eclipse Absoluto no respeta su duración, recarga o límite de oleada');
+  }
+  console.log('OK Eclipse Absoluto: limpieza entre oleadas, recarga preservada y otros efectos intactos');
+}
 
 if (seed) {
   console.log('--- probando continueSavedGame con checkpoint parcial ---');
