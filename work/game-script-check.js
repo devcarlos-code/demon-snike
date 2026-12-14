@@ -32,13 +32,33 @@ function checkHtml() {
 function checkGameDomReferences() {
   const html = read('outputs/index.html');
   const game = read('outputs/game.js');
-  const htmlIds = new Set([...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]));
-  const referencedIds = new Set([...game.matchAll(/\\$\\(['"]([^'"]+)['"]\\)/g)].map(match => match[1]));
-  // Estos IDs se crean al abrir una vista o son opcionales por diseño.
-  const dynamicOrOptionalIds = new Set(['skinPreviewCanvas', 'runtimeError', 'tbest']);
-  const missing = [...referencedIds].filter(id => !htmlIds.has(id) && !dynamicOrOptionalIds.has(id));
-  if (missing.length) throw new Error('El juego referencia IDs que no existen en el HTML: ' + missing.join(', '));
-  console.log('OK DOM: ' + referencedIds.size + ' referencias; sin IDs obligatorios ausentes');
+  const htmlIds = new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));
+  const dynamicIds = new Set([
+    'skinPreviewCanvas',
+    'runtimeError',
+  ]);
+  const optionalIds = new Set([
+    'tbest',
+  ]);
+  const references = [...game.matchAll(/\$\(\s*['"]([A-Za-z][\w:-]*)['"]\s*\)/g)].map(match => match[1]);
+  const counts = new Map();
+  references.forEach(id => counts.set(id, (counts.get(id) || 0) + 1));
+  const missingMandatory = [...counts.keys()].filter(id =>
+    !htmlIds.has(id) && !dynamicIds.has(id) && !optionalIds.has(id)
+  );
+  const missingOptional = [...counts.keys()].filter(id =>
+    !htmlIds.has(id) && optionalIds.has(id)
+  );
+  if (missingMandatory.length) {
+    throw new Error(
+      'Referencias DOM obligatorias inexistentes: ' + missingMandatory.join(', ') +
+      '\nIDs presentes: ' + [...htmlIds].join(', ')
+    );
+  }
+  if (missingOptional.length) {
+    console.log('INFO DOM opcional: ' + missingOptional.join(', ') + ' no está en el HTML inicial');
+  }
+  console.log('OK DOM: ' + counts.size + ' IDs referenciados; sin IDs obligatorios ausentes');
 }
 
 function checkServiceWorker() {
@@ -73,6 +93,7 @@ function checkManifest() {
 try {
   checkJavaScript('outputs/game.js');
   checkJavaScript('outputs/auth.js');
+  checkJavaScript('outputs/cloud-sync.js');
   checkJavaScript('outputs/service-worker.js');
   checkHtml();
   checkGameDomReferences();

@@ -5,11 +5,13 @@ on:
     paths:
       - 'outputs/**'
       - 'work/game-script-check.js'
+      - 'work/boot-test.js'
       - '.github/workflows/validate.yml'
   pull_request:
     paths:
       - 'outputs/**'
       - 'work/game-script-check.js'
+      - 'work/boot-test.js'
       - '.github/workflows/validate.yml'
   workflow_dispatch:
 
@@ -28,3 +30,5 @@ jobs:
           node-version: 20
       - name: Validate JavaScript, HTML, CSS, PWA and local assets
         run: node work/game-script-check.js
+      - name: Run game boot and interaction regression tests
+        run: node work/boot-test.js

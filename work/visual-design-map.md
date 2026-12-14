@@ -263,6 +263,12 @@ cambiaron. Queda pendiente la revision de calidad grafica baja.
 11. [x] Modernizar los efectos de audio sintetizados del juego.
 12. [x] Dar siluetas asimetricas y rasgos demoniacos a las serpientes.
 13. [x] Mejorar la presentacion de Titán sin modificar sus mecanicas.
+14. [x] Añadir obstáculos circulares funcionales a los escenarios.
+15. [x] Escalonar reconstrucciones al cambiar orientación.
+16. [x] Limitar la captura de refracción de Eclipse por fotograma.
+17. [x] Añadir pilares y ruinas con colisión rectangular.
+18. [x] Diferenciar iluminación y suelo en cinco temas de escenarios.
+19. [x] Conectar los ajustes de rendimiento con la escala real del canvas.
 
 ### Archivos de referencia
 
@@ -271,3 +277,29 @@ cambiaron. Queda pendiente la revision de calidad grafica baja.
 - `outputs/styles.css`: presentacion responsive de las vistas y controles.
 - `outputs/service-worker.js`: version de cache; actualizarla solo si se cambian
   recursos publicados dentro de `outputs/`.
+
+## 11. Ajustes graficos y equipos modestos
+
+```mermaid
+flowchart LR
+  Settings["Ajustes guardados"] --> Quality["Calidad: limites de enemigos, disparos y particulas"]
+  Settings --> Resolution["Escala 50-100%: tamaño interno del canvas"]
+  Settings --> Motion["Movimiento reducido: camara, sacudida y destellos"]
+  Settings --> FPS["Contador FPS visible"]
+  Settings --> Radar["Minimapa: pausa de dibujo cuando esta oculto"]
+  Quality --> Resize["resize: recrear terreno solo si cambia su escala o tamano"]
+  Resolution --> Resize
+  Resize --> Theme["Conservar tema actual del mapa"]
+```
+
+La opcion de resolucion escala el buffer interno del canvas, no la interfaz ni
+las dimensiones logicas del mundo. En equipos modestos, el perfil bajo limita
+la escala, el terreno, el radar y los efectos; no elimina contenido del mapa.
+Cambiar audio, contraste, minimapa, FPS o movimiento no debe reconstruir la
+textura procedural. El contador de FPS es solo informativo y no limita la
+frecuencia del monitor.
+
+El movimiento reducido evita el zoom cinematografico de Eclipse, la sacudida de
+camara y atenúa los destellos; conserva las mecanicas y el movimiento de las
+entidades. La prueba de arranque verifica estas opciones, la escala interna y
+que el tema ambiental no cambie al ajustar la calidad.

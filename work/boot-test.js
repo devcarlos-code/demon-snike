@@ -18,9 +18,19 @@ src += '\n;function __drawGrassTracks(){drawGrassTracks()}';
 src += '\n;function __previewEclipse(t){skillFx.length=0;skillFx.push({type:"eclipse",x:WORLD_W/2,y:WORLD_H/2,t,d:ECLIPSE_DURATION});drawSkillFx(1000+t*1000);drawEclipseForeground(1000+t*1000)}';
 src += '\n;function __previewTitan(){const oldGrowth=growthStacks,oldTitan={...titan};try{growthStacks=3;titan={...titan,active:5,cooldown:30,pulse:.14};drawDemon(2400);drawTitanPulse(2400);drawTitanOverlay(2400);new Snake(WORLD_W/2,WORLD_H/2,CF.basic,"basic").drawBone()}finally{growthStacks=oldGrowth;titan=oldTitan}}';
 src += '\n;function __eclipseWaveBoundary(){skillLoadout[3]="eclipse";if(!ownedSkills.includes("eclipse"))ownedSkills.push("eclipse");lvl=1;cd.f=37;fields.push({type:"eclipse",t:2},{type:"ember",t:2});skillFx.push({type:"eclipse",t:2,d:ECLIPSE_DURATION},{type:"frost_bloom",t:2,d:9.4});nextLevel();return {remainingCooldown:cd.f,eclipseFields:fields.filter(field=>field.type==="eclipse").length,otherFields:fields.filter(field=>field.type==="ember").length,eclipseFx:skillFx.filter(effect=>effect.type==="eclipse").length,otherFx:skillFx.filter(effect=>effect.type==="frost_bloom").length,duration:ECLIPSE_DURATION,baseCooldown:skillById("eclipse").cooldown}}';
+src += '\n;function __mapObstacleBoundary(){buildMapObstacles(21);if(!mapObstacles.length)return {obstacles:0,collision:false,rect:false};const o=mapObstacles.find(item=>item.shape==="circle")||mapObstacles[0];const r=mapObstacles.find(item=>item.shape==="rect");const entity={P:[{x:o.x,y:o.y}],R:[12],sc:1};resolveEntityObstacles(entity,6);const rectEntity=r?{P:[{x:r.x+r.w/2,y:r.y+r.h/2}],R:[12],sc:1}:null;if(rectEntity)resolveEntityObstacles(rectEntity,6);return {obstacles:mapObstacles.length,collision:entity.P[0].x!==o.x||entity.P[0].y!==o.y,rect:!!r&&rectEntity.P[0].x!==r.x+r.w/2||rectEntity.P[0].y!==r.y+r.h/2,blockedSpawn:spawnPointBlocked(o.x,o.y)}}';
+src += '\n;function __settingsSnapshot(){return {values:{...settings},quality:gfxLevel(),resolution:settings.resolution,dpr,lowEndDevice,reduceMotion:RM,fpsDisplay:$("fpsMeter").style.display,radarDisplay:$("radar").style.display,radarSize:$("radar").width,background:bgc,mapTheme:currentMapTheme}}';
+src += '\n;function __applySettingsProbe(patch){settings={...settings,...patch};applySettings();return __settingsSnapshot()}';
 
 const args = process.argv.slice(2);
 const seed = args.includes('--seed');
+
+const htmlPath = path.join(__dirname, '..', 'outputs', 'index.html');
+const htmlSource = fs.readFileSync(htmlPath, 'utf8');
+const htmlIds = new Set([...htmlSource.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));
+const dynamicIds = new Set(['skinPreviewCanvas', 'runtimeError']);
+const requestedIds = new Set();
+let bootError = null;
 
 function ctxProxy() {
   const t = {};
@@ -134,7 +144,14 @@ const selectors = {
 const idCache = new Map();
 const documentStub = {
   createElement: (tag) => makeNode(tag),
-  getElementById: (id) => { if (!idCache.has(id)) idCache.set(id, makeNode('div')); return idCache.get(id); },
+  getElementById: (id) => {
+    requestedIds.add(id);
+    if (!htmlIds.has(id) && !dynamicIds.has(id)) {
+      return null;
+    }
+    if (!idCache.has(id)) idCache.set(id, makeNode('div'));
+    return idCache.get(id);
+  },
   querySelector: () => makeNode('div'),
   querySelectorAll: (sel) => (selectors[sel] ? selectors[sel]() : []),
   addEventListener: () => {},
@@ -197,7 +214,12 @@ function runFrame(label) {
   now += 16.7;
   const q = rafQueue.splice(0, rafQueue.length);
   for (const cb of q) {
-    try { cb(now); } catch (e) { console.log('[' + label + '] ERROR en rAF:', e && e.stack ? e.stack : e); return e; }
+    try { cb(now); } catch (e) {
+      bootError = e;
+      process.exitCode = 1;
+      console.log('[' + label + '] ERROR en rAF:', e && e.stack ? e.stack : e);
+      return e;
+    }
   }
   return null;
 }
@@ -206,12 +228,16 @@ try {
   script.runInContext(context, { filename: 'game.js' });
   console.log('BOOT OK (sin excepción sincrona)');
 } catch (e) {
+  bootError = e;
+  process.exitCode = 1;
   console.log('ERROR en arranque sincrono:', e && e.stack ? e.stack : e);
-  process.exit(0);
 }
 
 // Simular 5 fotogramas (el loader y el bucle principal).
-for (let i = 0; i < 5; i++) { const e = runFrame('frame' + i); if (e) break; }
+if (!bootError) {
+  for (let i = 0; i < 5; i++) { const e = runFrame('frame' + i); if (e) break; }
+}
+if (bootError) throw bootError;
 
 const peek = sandbox.__peek;
 if (typeof peek === 'function') console.log('estado:', JSON.stringify(peek().state));
@@ -239,6 +265,33 @@ if (typeof sandbox.__previewEclipse === 'function') {
 if (typeof sandbox.__previewTitan === 'function') {
   sandbox.__previewTitan();
   console.log('OK Titán Despierto: espinas, cuernos, ondas y overlay renderizados');
+}
+
+if (typeof sandbox.__settingsSnapshot === 'function') {
+  const original = sandbox.__settingsSnapshot();
+  const toggled = sandbox.__applySettingsProbe({ fps: true, minimap: false, reduceMotion: true });
+  if (toggled.fpsDisplay !== 'block' || toggled.radarDisplay !== 'none' || !toggled.reduceMotion ||
+      toggled.background !== original.background || toggled.dpr !== original.dpr) {
+    throw new Error('Los ajustes FPS, minimapa o movimiento no se aplican sin reconstrucciones innecesarias');
+  }
+  const low = sandbox.__applySettingsProbe({ quality: 'low', resolution: 50, fps: false, minimap: true, reduceMotion: false });
+  if (!low.lowEndDevice || low.dpr >= original.dpr || low.radarSize !== 144 || low.mapTheme !== original.mapTheme) {
+    throw new Error('El perfil bajo no reduce resolución/carga ni conserva el tema del mapa');
+  }
+  const high = sandbox.__applySettingsProbe({ quality: 'high', resolution: 100 });
+  if (high.lowEndDevice || high.dpr <= low.dpr || high.radarSize !== 200 || high.mapTheme !== original.mapTheme) {
+    throw new Error('La resolución/calidad alta no se restaura correctamente');
+  }
+  sandbox.__applySettingsProbe(original.values);
+  console.log('OK Ajustes: FPS visible, reducción de movimiento, minimapa y escalas gráficas aplicadas');
+}
+
+if (typeof sandbox.__mapObstacleBoundary === 'function') {
+  const result = sandbox.__mapObstacleBoundary();
+  if (!result.obstacles || !result.collision || !result.rect || !result.blockedSpawn) {
+    throw new Error('Los obstáculos del mapa no tienen colisión ni bloqueo de aparición');
+  }
+  console.log('OK Mapas: obstáculo generado, colisión aplicada y aparición bloqueada');
 }
 
 if (typeof sandbox.__eclipseWaveBoundary === 'function') {

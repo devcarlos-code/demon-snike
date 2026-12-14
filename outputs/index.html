@@ -310,13 +310,18 @@
           <details class="settings-section settings-accordion" open>
             <summary class="settings-section-head"><span aria-hidden="true">⚙</span><b>RENDIMIENTO</b><small>Carga sobre tu dispositivo y velocidad</small></summary>
             <div class="settings-row">
-              <div class="settings-copy"><b>Calidad gráfica</b><small>Subir la calidad exige más recursos del dispositivo</small></div>
+              <div class="settings-copy"><b>Calidad gráfica</b><small>Ajusta los límites de efectos y la resolución máxima del juego</small></div>
               <div class="settings-seg" role="radiogroup" aria-label="Calidad gráfica">
                 <button type="button" data-setting="quality" data-value="auto" role="radio" aria-checked="true">AUTO</button>
                 <button type="button" data-setting="quality" data-value="low" role="radio" aria-checked="false">BAJO</button>
                 <button type="button" data-setting="quality" data-value="mid" role="radio" aria-checked="false">MEDIO</button>
                 <button type="button" data-setting="quality" data-value="high" role="radio" aria-checked="false">ALTO</button>
               </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-copy"><b>Resolución de renderizado</b><small>Una escala menor mejora el rendimiento; no cambia el tamaño de la interfaz</small></div>
+              <div class="settings-range"><input type="range" min="50" max="100" step="10" value="100" data-range="resolution" aria-label="Resolución de renderizado"><output>100%</output></div>
             </div>
 
             <div class="settings-row">
@@ -328,7 +333,7 @@
               <button type="button" class="settings-switch" data-toggle="shake" role="switch" aria-checked="true"><i aria-hidden="true"></i><span>ACTIVADO</span></button>
             </div>
             <div class="settings-row">
-              <div class="settings-copy"><b>Mostrar FPS</b><small>Contador de fotogramas por segundo en pantalla</small></div>
+              <div class="settings-copy"><b>Mostrar FPS</b><small>Muestra los fotogramas actuales por segundo durante la partida</small></div>
               <button type="button" class="settings-switch" data-toggle="fps" role="switch" aria-checked="false"><i aria-hidden="true"></i><span>DESACTIVADO</span></button>
             </div>
           </details>
