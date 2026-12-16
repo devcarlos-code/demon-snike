@@ -3527,3 +3527,29 @@ body.reduce-motion #loader .ds-load-grid,body.reduce-motion #loader .ds-load-sca
   #title.home-page .home-play-button { min-height: 48px !important; }
   #title.home-page .home-layout { padding-top: 3px !important; padding-bottom: 3px !important; }
 }
+
+
+/* LANDSCAPE ONLY: bloquea la interfaz completa en orientación vertical. */
+#orientationNotice{
+  display:none;position:fixed;inset:0;z-index:2147483647;
+  align-items:center;justify-content:center;box-sizing:border-box;
+  padding:24px;background:
+    radial-gradient(ellipse at 50% 35%,rgba(25,105,160,.28),transparent 58%),
+    linear-gradient(145deg,#030711,#08172b 55%,#02050b);
+  color:#f4f8ff;text-align:center;font-family:Arial,sans-serif;
+}
+#orientationNotice .orientation-card{
+  width:min(100%,520px);display:flex;flex-direction:column;align-items:center;gap:14px;
+  padding:clamp(24px,6vw,44px);border:1px solid rgba(112,213,255,.48);
+  border-radius:22px;background:linear-gradient(145deg,rgba(20,63,100,.62),rgba(4,12,27,.88));
+  box-shadow:0 0 42px rgba(38,166,230,.18),inset 0 1px rgba(255,255,255,.16);
+}
+#orientationNotice .orientation-mark{font-size:clamp(48px,12vw,76px);line-height:1;color:#6fe5ff;text-shadow:0 0 24px #36bfff;transform:rotate(-35deg)}
+#orientationNotice .orientation-kicker{margin:0;color:#73dfff;font-size:11px;font-weight:700;letter-spacing:.28em}
+#orientationNotice h1{margin:0;font-size:clamp(23px,5vw,36px);letter-spacing:.08em}
+#orientationNotice p:not(.orientation-kicker){margin:0;color:#d2deed;font-size:clamp(14px,3vw,18px);line-height:1.5}
+#orientationNotice .orientation-hint{margin-top:8px;color:#83c9e8;font-size:10px;font-weight:700;letter-spacing:.16em;line-height:1.6}
+@media (orientation:portrait){
+  #orientationNotice{display:flex!important}
+  body>#orientationNotice~*{display:none!important}
+}
