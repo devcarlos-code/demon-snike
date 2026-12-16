@@ -3327,7 +3327,7 @@ body.reduce-motion #loader .ds-load-grid,body.reduce-motion #loader .ds-load-sca
 /* Portada móvil horizontal: usar el ancho disponible sin obligar a alejar
    el zoom del teléfono. La página conserva desplazamiento si el contenido
    adicional no cabe en la altura visible. */
-@media (pointer: coarse) and (orientation: landscape) and (max-width: 1100px) {
+@media (pointer: coarse) and (orientation: landscape) {
   #title.home-page {
     width: 100% !important;
     min-height: 100vh !important;
@@ -3462,4 +3462,174 @@ body.reduce-motion #loader .ds-load-grid,body.reduce-motion #loader .ds-load-sca
   #title.home-page .home-showcase { padding: 7px !important; }
   #title.home-page .showcase-art { height: 48px !important; }
   #title.home-page .home-shortcuts { margin-bottom: 8px !important; }
+}
+
+/* DEMON-SNIKE · Portada adaptable al viewport real de la app instalada.
+   Solo cambia presentación; no modifica navegación ni estado del juego. */
+@media (pointer: coarse) and (orientation: landscape) {
+  #title.home-page {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    box-sizing: border-box !important;
+    padding: max(6px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  #title.home-page > .home-view {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+  }
+  #title.home-page .home-header {
+    display: grid !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    grid-template-columns: minmax(145px, .72fr) minmax(0, 1.28fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    gap: 5px 12px !important;
+    padding: 3px 0 7px !important;
+  }
+  #title.home-page .brand { grid-column: 1 !important; grid-row: 1 !important; min-width: 0 !important; gap: 7px !important; }
+  #title.home-page .home-mark { width: 34px !important; height: 34px !important; flex: 0 0 34px !important; font-size: 18px !important; }
+  #title.home-page .brand-copy { min-width: 0 !important; gap: 2px !important; }
+  #title.home-page .brand-copy small { font-size: 8px !important; letter-spacing: .16em !important; }
+  #title.home-page .brand-copy b { font-size: clamp(8px, 1.05vw, 12px) !important; letter-spacing: .04em !important; white-space: nowrap !important; }
+  #title.home-page .top-nav {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    gap: 3px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 1px 0 3px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #title.home-page .top-nav::-webkit-scrollbar { display: none; }
+  #title.home-page .top-nav button {
+    flex: 0 0 auto !important;
+    min-height: 29px !important;
+    padding: 5px clamp(5px, .8vw, 10px) !important;
+    font-size: clamp(7px, .85vw, 10px) !important;
+    letter-spacing: .07em !important;
+  }
+  #title.home-page .home-topline {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    font-size: 7px !important;
+  }
+  #title.home-page .home-topline > span { display: none !important; }
+  #title.home-page #installApp { min-height: 26px !important; padding: 4px 9px !important; font-size: 8px !important; }
+  #title.home-page .home-layout {
+    display: grid !important;
+    flex: 1 0 auto !important;
+    width: min(100%, 1400px) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: clamp(8px, 1.5vh, 16px) 0 !important;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr) !important;
+    gap: clamp(12px, 2.4vw, 30px) !important;
+    align-items: center !important;
+  }
+  #title.home-page .home-hero {
+    display: flex !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: clamp(6px, 1.1vh, 12px) !important;
+    padding: 4px 0 !important;
+  }
+  #title.home-page .home-kicker { justify-content: flex-start !important; margin: 0 !important; font-size: clamp(7px, .9vw, 10px) !important; }
+  #title.home-page #home-title { margin: 0 !important; font-size: clamp(30px, 5vw, 64px) !important; line-height: .96 !important; letter-spacing: .025em !important; }
+  #title.home-page .home-hero > .sub { max-width: 620px !important; margin: 0 !important; font-size: clamp(10px, 1.25vw, 15px) !important; line-height: 1.4 !important; }
+  #title.home-page .home-primary-actions { width: 100% !important; margin: 5px 0 !important; }
+  #title.home-page .home-play-button { width: min(100%, 560px) !important; min-height: clamp(42px, 8vh, 58px) !important; padding: 8px 12px !important; }
+  #title.home-page .home-play-button span { font-size: clamp(12px, 1.6vw, 19px) !important; }
+  #title.home-page .home-play-button small { font-size: 8px !important; }
+  #title.home-page .home-mode-grid { width: 100% !important; gap: 6px !important; }
+  #title.home-page .home-mode-card { min-width: 0 !important; min-height: clamp(48px, 9vh, 68px) !important; padding: 6px !important; gap: 3px !important; }
+  #title.home-page .home-mode-card b { font-size: clamp(8px, .95vw, 11px) !important; }
+  #title.home-page .home-mode-card small { font-size: clamp(7px, .8vw, 9px) !important; }
+  #title.home-page .home-showcase { display: flex !important; min-width: 0 !important; min-height: 0 !important; height: auto !important; padding: clamp(8px, 1.2vw, 16px) !important; }
+  #title.home-page .showcase-art { min-height: 0 !important; height: clamp(54px, 12vh, 100px) !important; margin: 4px 0 !important; }
+  #title.home-page .showcase-caption { padding: 7px 0 !important; }
+  #title.home-page .showcase-caption>b { margin-top: 3px !important; font-size: clamp(13px, 1.7vw, 20px) !important; }
+  #title.home-page .showcase-caption p { margin: 4px 0 !important; font-size: 9px !important; line-height: 1.35 !important; }
+  #title.home-page .showcase-stats div { padding: 6px 4px !important; }
+  #title.home-page .showcase-stats b { font-size: 15px !important; }
+  #title.home-page .showcase-stats span { font-size: 7px !important; }
+  #title.home-page .showcase-bottom { padding-top: 7px !important; font-size: 7px !important; }
+  #title.home-page .home-shortcuts { display: grid !important; flex: 0 0 auto !important; width: min(100%, 1400px) !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 7px !important; margin: 0 auto 8px !important; }
+  #title.home-page .home-shortcuts button { min-width: 0 !important; min-height: 46px !important; padding: 6px 8px !important; }
+  #title.home-page .home-drawers { width: min(100%, 1400px) !important; margin: 0 auto 10px !important; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 430px) {
+  #title.home-page .home-layout { padding-top: 4px !important; padding-bottom: 4px !important; }
+  #title.home-page #home-title { font-size: clamp(27px, 4.6vw, 52px) !important; }
+  #title.home-page .home-hero { gap: 5px !important; }
+  #title.home-page .home-showcase { padding: 7px !important; }
+  #title.home-page .showcase-art { height: 42px !important; }
+  #title.home-page .home-shortcuts { margin-bottom: 5px !important; }
+}
+
+/* Vertical: viewport completo, contenido en una sola columna y scroll interno natural. */
+@media (pointer: coarse) and (orientation: portrait) {
+  #title.home-page {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  #title.home-page > .home-view {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-height: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+  }
+  #title.home-page .home-layout { display: flex !important; flex-direction: column !important; flex: 1 0 auto !important; width: 100% !important; min-width: 0 !important; height: auto !important; gap: 14px !important; padding: 14px 0 !important; }
+  #title.home-page .home-hero { width: 100% !important; min-width: 0 !important; align-items: center !important; text-align: center !important; gap: 12px !important; padding: 6px 0 !important; }
+  #title.home-page #home-title { font-size: clamp(38px, 10.5vw, 64px) !important; line-height: .98 !important; }
+  #title.home-page .home-hero > .sub { max-width: 640px !important; font-size: clamp(13px, 3.5vw, 16px) !important; line-height: 1.55 !important; }
+  #title.home-page .home-primary-actions { width: 100% !important; margin: 4px 0 !important; }
+  #title.home-page .home-play-button { width: 100% !important; min-height: 58px !important; }
+  #title.home-page .home-mode-grid { width: 100% !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  #title.home-page .home-mode-card { min-width: 0 !important; min-height: 92px !important; padding: 10px 7px !important; }
+  #title.home-page .home-mode-card.waves-mode { grid-column: 1 / -1 !important; }
+  #title.home-page .home-showcase { width: 100% !important; min-width: 0 !important; min-height: 0 !important; padding: 14px !important; }
+  #title.home-page .showcase-art { min-height: 120px !important; }
+  #title.home-page .home-shortcuts { width: 100% !important; grid-template-columns: 1fr !important; gap: 8px !important; margin: 0 auto 10px !important; }
+  #title.home-page .home-drawers { width: 100% !important; grid-template-columns: 1fr !important; gap: 8px !important; margin: 0 auto 12px !important; }
 }
