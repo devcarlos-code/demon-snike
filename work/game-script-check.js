@@ -85,6 +85,16 @@ function checkCss() {
   console.log('OK CSS: llaves balanceadas (' + opens + ' bloques)');
 }
 
+function checkLandscapeOnly() {
+  const manifest = JSON.parse(read('outputs/manifest.webmanifest'));
+  const html = read('outputs/index.html');
+  const css = read('outputs/styles.css');
+  if (manifest.orientation !== 'landscape') throw new Error('La PWA debe declarar orientación landscape');
+  if (!html.includes('id="orientationNotice"')) throw new Error('Falta el aviso para orientación vertical');
+  if (!css.includes('@media (orientation:portrait)')) throw new Error('Falta el bloqueo visual de orientación vertical');
+  console.log('OK Orientación: PWA horizontal y aviso vertical presentes');
+}
+
 function checkManifest() {
   JSON.parse(read('outputs/manifest.webmanifest'));
   console.log('OK Manifest: JSON válido');
@@ -100,6 +110,7 @@ try {
   checkServiceWorker();
   checkCss();
   checkManifest();
+  checkLandscapeOnly();
   console.log('VALIDACIÓN COMPLETA: sin errores estáticos detectados.');
 } catch (error) {
   console.error('VALIDACIÓN FALLIDA: ' + error.message);
