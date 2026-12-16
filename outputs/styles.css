@@ -3315,3 +3315,11 @@ body.reduce-motion #loader .ds-load-grid,body.reduce-motion #loader .ds-load-sca
   #keys .k span { font-size: 7px !important; }
   #combos { display: none !important; }
 }
+
+/* En móviles verticales, la guía de combos no debe cubrir el campo de batalla.
+   Los combos siguen activándose exactamente igual con dos habilidades consecutivas. */
+@media (pointer: coarse) and (orientation: portrait) {
+  #combos {
+    display: none !important;
+  }
+}
