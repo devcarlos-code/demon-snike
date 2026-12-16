@@ -46,6 +46,8 @@
         fields.forEach(field=>{field.x=Math.max(20,Math.min(nextWorldW-20,field.x*sx));field.y=Math.max(20,Math.min(nextWorldH-20,field.y*sy))});
         meteors.forEach(m=>{m.x*=sx;m.y*=sy;m.tx*=sx;m.ty*=sy});
         shots.forEach(s=>{s.x*=sx;s.y*=sy});
+        // Recalibrar la cámara junto con el mundo al cambiar el tamaño/orientación.
+        camX*=sx;camY*=sy;cameraReady=false;
       }
       WORLD_W=nextWorldW;WORLD_H=nextWorldH;
       cv.width=Math.max(1,W*dpr);cv.height=Math.max(1,H*dpr);
