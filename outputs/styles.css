@@ -3670,4 +3670,26 @@ body.reduce-motion #loader .ds-load-grid,body.reduce-motion #loader .ds-load-sca
 @media(prefers-reduced-motion:reduce){
   #title.home-page .art-orbit{animation:none!important}
 }
+/* Lobby V1: restablecer el arte central existente y usar fondo estático ligero. */
+@media screen and (orientation:landscape) and (min-width:720px){
+  #title.home-page .showcase-art{
+    background:
+      linear-gradient(180deg,rgba(2,12,25,.04),rgba(2,12,25,.42)),
+      url("./assets/demon-snike-arena-bg.webp") center 48%/cover no-repeat!important;
+  }
+  #title.home-page .arena-rune,
+  #title.home-page .arena-ring,
+  #title.home-page .arena-serpent,
+  #title.home-page .arena-flame{display:block!important}
+  #title.home-page .arena-rune{
+    width:clamp(70px,8vw,112px);height:clamp(70px,8vw,112px);
+    border-color:#5fe8ff;box-shadow:0 0 30px #00cfff88,inset 0 0 22px #00cfff44;
+  }
+  #title.home-page .arena-ring{width:clamp(190px,25vw,330px);height:clamp(110px,14vw,180px)}
+  #title.home-page .arena-serpent{
+    top:18%;font-size:clamp(82px,10vw,138px);color:#a7f5ff;
+    text-shadow:0 0 18px #00bfff,0 0 48px #008dff;opacity:.92;
+  }
+  #title.home-page .arena-flame{bottom:12%;height:clamp(28px,4vw,48px)}
+}
 
